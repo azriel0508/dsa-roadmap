@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Mastery Roadmap — CS211</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090f;--surface:#111118;--card:#15151e;--border:#252535;--accent:#00ffb3;--accent2:#ff6b6b;--accent3:#7b8fff;--accent4:#ffd93d;--accent5:#bf7fff;--text:#e8e8f2;--muted:#6a6a8a;--tag-bg:#1a1a27;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;line-height:1.6;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,179,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,179,.025) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+
+/* ===== NAV ===== */
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(9,9,15,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:8px;overflow-x:auto;}
+.nav-logo{font-weight:800;color:var(--accent);font-size:.8rem;font-family:'Space Mono',monospace;border-right:1px solid var(--border);padding-right:14px;margin-right:6px;white-space:nowrap;}
+.sticky-nav a{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;white-space:nowrap;padding:5px 11px;border-radius:3px;transition:all .2s;border:1px solid transparent;}
+.sticky-nav a:hover{color:var(--accent);background:rgba(0,255,179,.06);border-color:rgba(0,255,179,.2);}
+
+/* ===== LAYOUT ===== */
+.container{max-width:980px;margin:0 auto;padding:0 22px;position:relative;z-index:1;}
+
+/* ===== HERO ===== */
+.hero{padding:72px 22px 48px;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,179,.07);border:1px solid rgba(0,255,179,.25);color:var(--accent);font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;padding:7px 18px;border-radius:2px;margin-bottom:28px;animation:fadeDown .6s ease both;}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;animation:fadeDown .6s .1s ease both;}
+.g1{color:var(--accent);}.g2{color:var(--accent3);}
+.hero-sub{margin-top:18px;color:var(--muted);font-size:.95rem;font-family:'Space Mono',monospace;animation:fadeDown .6s .2s ease both;}
+.click-hint-hero{margin-top:14px;font-family:'Space Mono',monospace;font-size:.7rem;color:rgba(0,255,179,.5);animation:fadeDown .6s .3s ease both;}
+.click-hint-hero span{background:rgba(0,255,179,.1);border:1px solid rgba(0,255,179,.2);padding:3px 10px;border-radius:2px;}
+.mentor-note{margin:28px auto 0;max-width:700px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;padding:16px 22px;font-size:.88rem;color:#b0b0c8;text-align:left;animation:fadeDown .6s .35s ease both;line-height:1.7;}
+.mentor-note strong{color:var(--accent);}
+
+/* ===== STATS ===== */
+.stats-bar{display:flex;justify-content:center;gap:0;margin:40px auto;max-width:720px;border:1px solid var(--border);border-radius:6px;overflow:hidden;animation:fadeUp .6s .4s ease both;}
+.stat{flex:1;padding:18px 8px;text-align:center;border-right:1px solid var(--border);background:var(--surface);}
+.stat:last-child{border-right:none;}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--accent);font-family:'Space Mono',monospace;display:block;}
+.stat-label{font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+
+/* ===== SECTION HEADS ===== */
+.section-head{margin:52px 0 22px;}
+.section-label{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px;}
+.section-head h2{font-size:1.65rem;font-weight:800;letter-spacing:-.025em;}
+
+/* ===== PHASE ACCORDION ===== */
+.phase{margin-bottom:14px;border:1px solid var(--border);border-radius:7px;background:var(--card);overflow:hidden;transition:border-color .25s,box-shadow .25s;}
+.phase:hover{border-color:#35355a;}
+.phase.open{box-shadow:0 0 0 1px rgba(0,255,179,.08);}
+.phase-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;}
+.phase-num{font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;background:var(--tag-bg);border:1px solid var(--border);padding:4px 11px;border-radius:3px;white-space:nowrap;letter-spacing:.05em;}
+.phase-title-wrap{flex:1;}
+.phase-title{font-size:1rem;font-weight:700;display:block;}
+.phase-subtitle{font-size:.72rem;color:var(--muted);font-family:'Space Mono',monospace;margin-top:2px;}
+.phase-meta{display:flex;align-items:center;gap:10px;}
+.phase-duration{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);white-space:nowrap;background:var(--tag-bg);padding:3px 9px;border-radius:2px;border:1px solid var(--border);}
+.phase-chevron{color:var(--muted);transition:transform .28s;font-size:.9rem;flex-shrink:0;}
+.phase.open .phase-chevron{transform:rotate(180deg);}
+.phase-body{display:none;padding:0 22px 24px;border-top:1px solid var(--border);}
+.phase.open .phase-body{display:block;}
+.phase-desc{font-size:.83rem;color:var(--muted);margin:16px 0 0;padding:14px 16px;border:1px solid var(--border);border-radius:4px;background:rgba(0,0,0,.2);line-height:1.65;}
+.phase-desc strong{color:var(--text);}
+
+.phase[data-phase="1"] .phase-num{color:var(--accent);border-color:rgba(0,255,179,.3);}
+.phase[data-phase="2"] .phase-num{color:var(--accent3);border-color:rgba(123,143,255,.3);}
+.phase[data-phase="3"] .phase-num{color:var(--accent4);border-color:rgba(255,217,61,.3);}
+.phase[data-phase="4"] .phase-num{color:var(--accent2);border-color:rgba(255,107,107,.3);}
+.phase[data-phase="5"] .phase-num{color:var(--accent5);border-color:rgba(191,127,255,.3);}
+
+/* ===== TOPIC GRID ===== */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin-top:18px;}
+.topic-card{background:var(--tag-bg);border:1px solid var(--border);border-radius:5px;padding:13px 14px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.topic-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,179,.04),transparent);opacity:0;transition:opacity .2s;}
+.topic-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.topic-card:hover::after{opacity:1;}
+.phase[data-phase="1"] .topic-card:hover{border-color:rgba(0,255,179,.4);}
+.phase[data-phase="2"] .topic-card:hover{border-color:rgba(123,143,255,.4);}
+.phase[data-phase="3"] .topic-card:hover{border-color:rgba(255,217,61,.4);}
+.phase[data-phase="4"] .topic-card:hover{border-color:rgba(255,107,107,.4);}
+.phase[data-phase="5"] .topic-card:hover{border-color:rgba(191,127,255,.4);}
+.tc-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.tc-icon{font-size:1.05rem;}
+.tc-open{font-family:'Space Mono',monospace;font-size:.55rem;color:var(--accent3);opacity:.55;margin-left:auto;letter-spacing:.05em;}
+.tc-name{font-weight:700;font-size:.84rem;display:block;margin-bottom:3px;}
+.tc-note{font-size:.7rem;color:var(--muted);line-height:1.45;}
+.diff-dots{display:flex;gap:3px;margin-top:7px;}
+.dd{width:6px;height:6px;border-radius:50%;background:var(--border);}
+.dd.on{background:var(--accent);}
+.dd.y{background:var(--accent4);}
+.dd.r{background:var(--accent2);}
+
+/* ===== INLINE TAGS ===== */
+.itag{display:inline-block;font-family:'Space Mono',monospace;font-size:.62rem;padding:2px 8px;border-radius:2px;border:1px solid;margin:2px;}
+.tg{color:var(--accent);border-color:rgba(0,255,179,.3);background:rgba(0,255,179,.06);}
+.tb{color:var(--accent3);border-color:rgba(123,143,255,.3);background:rgba(123,143,255,.06);}
+.tr{color:var(--accent2);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.06);}
+.ty{color:var(--accent4);border-color:rgba(255,217,61,.3);background:rgba(255,217,61,.06);}
+.tp{color:var(--accent5);border-color:rgba(191,127,255,.3);background:rgba(191,127,255,.06);}
+
+/* ===== COMPLEXITY TABLE ===== */
+.cheat-table{width:100%;border-collapse:collapse;font-family:'Space Mono',monospace;font-size:.76rem;}
+.cheat-table th{background:var(--surface);border:1px solid var(--border);padding:10px 14px;text-align:left;color:var(--muted);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;}
+.cheat-table td{border:1px solid var(--border);padding:10px 14px;vertical-align:middle;}
+.cheat-table tr:hover td{background:rgba(255,255,255,.015);}
+.ol{padding:2px 8px;border-radius:2px;font-size:.7rem;font-weight:700;}
+.ob{background:rgba(0,255,179,.12);color:var(--accent);}
+.og{background:rgba(123,143,255,.12);color:var(--accent3);}
+.oo{background:rgba(255,217,61,.12);color:var(--accent4);}
+.or{background:rgba(255,107,107,.12);color:var(--accent2);}
+
+/* ===== PROGRESS ===== */
+.progress-wrap{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:16px 20px;margin-bottom:24px;}
+.progress-label{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);margin-bottom:10px;}
+.progress-label span:last-child{color:var(--accent);}
+.bar-track{background:var(--border);border-radius:3px;height:5px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:3px;width:0%;transition:width .7s cubic-bezier(.4,0,.2,1);}
+.checkbox-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px;margin-top:16px;}
+.check-item{display:flex;align-items:center;gap:10px;font-size:.8rem;padding:8px 12px;background:var(--tag-bg);border:1px solid var(--border);border-radius:3px;cursor:pointer;transition:all .15s;user-select:none;}
+.check-item:hover{border-color:rgba(0,255,179,.3);}
+.check-item.done{border-color:rgba(0,255,179,.35);color:var(--muted);text-decoration:line-through;}
+.check-item.done .chk{background:var(--accent);border-color:var(--accent);}
+.check-item.done .chk::after{content:'✓';color:#000;font-size:9px;}
+.chk{width:15px;height:15px;border:1px solid var(--border);border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+
+/* ===== RESOURCES ===== */
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:11px;margin-top:18px;}
+.resource-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:15px 18px;text-decoration:none;display:block;transition:all .22s;}
+.resource-card:hover{border-color:rgba(0,255,179,.35);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,255,179,.05);}
+.rc-cat{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px;}
+.rc-name{font-weight:700;font-size:.92rem;color:var(--text);display:block;margin-bottom:5px;}
+.rc-desc{font-size:.76rem;color:var(--muted);line-height:1.55;}
+.rc-link{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--accent);margin-top:9px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ===== TIPS ===== */
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px;}
+.tip-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;}
+.tip-n{font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:rgba(0,255,179,.12);line-height:1;margin-bottom:7px;}
+.tip-t{font-weight:700;font-size:.88rem;margin-bottom:6px;color:var(--accent);}
+.tip-d{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+.divider{border:none;border-top:1px solid var(--border);margin:50px 0;}
+
+footer{margin-top:80px;padding:42px 20px;text-align:center;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);}
+footer strong{color:var(--accent);}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;opacity:0;pointer-events:none;transition:opacity .28s;backdrop-filter:blur(6px);}
+.overlay.open{opacity:1;pointer-events:all;}
+.drawer{position:fixed;top:0;right:-110%;width:min(760px,100vw);height:100vh;background:#0f0f18;border-left:1px solid var(--border);z-index:201;overflow-y:auto;transition:right .32s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.drawer.open{right:0;}
+.drawer-top{position:sticky;top:0;background:#0f0f18;border-bottom:1px solid var(--border);padding:16px 22px;display:flex;align-items:center;gap:13px;z-index:2;flex-shrink:0;}
+.drawer-close{background:var(--tag-bg);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:4px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.drawer-close:hover{border-color:var(--accent2);color:var(--accent2);}
+.drawer-icon{font-size:1.7rem;flex-shrink:0;}
+.drawer-title-block{flex:1;min-width:0;}
+.drawer-title{font-size:1.18rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.drawer-phase{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);margin-top:2px;}
+.drawer-badge{font-family:'Space Mono',monospace;font-size:.62rem;padding:3px 10px;border-radius:2px;border:1px solid;white-space:nowrap;flex-shrink:0;}
+.drawer-body{padding:26px;flex:1;}
+
+/* ===== MODAL TAB NAV ===== */
+.modal-tabs{display:flex;gap:5px;margin-bottom:24px;flex-wrap:wrap;}
+.mtab{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.07em;padding:7px 14px;border-radius:3px;border:1px solid var(--border);background:var(--tag-bg);color:var(--muted);cursor:pointer;transition:all .18s;}
+.mtab:hover{border-color:var(--accent3);color:var(--text);}
+.mtab.active{background:rgba(0,255,179,.1);border-color:rgba(0,255,179,.35);color:var(--accent);font-weight:700;}
+.mtab-panel{display:none;}
+.mtab-panel.active{display:block;}
+
+/* ===== MODAL CONTENT COMPONENTS ===== */
+.ms{margin-bottom:26px;}
+.ms-title{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border);}
+.mtext{font-size:.88rem;color:#c0c0d8;line-height:1.8;}
+.mtext strong{color:var(--text);}
+.mtext em{color:var(--accent4);font-style:normal;font-weight:600;}
+
+.cbox{background:#0c0c14;border:1px solid var(--border);border-radius:5px;padding:16px 18px;margin:13px 0;}
+.cbox-label{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--accent3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.cbox pre{font-family:'Space Mono',monospace;font-size:.78rem;color:#a8ffd8;line-height:1.75;white-space:pre-wrap;overflow-x:auto;}
+
+.insight-box{background:rgba(123,143,255,.05);border:1px solid rgba(123,143,255,.18);border-left:3px solid var(--accent3);border-radius:4px;padding:13px 16px;margin:13px 0;font-size:.84rem;color:#b4b4d4;line-height:1.7;}
+.insight-box .ib-label{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--accent3);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;display:block;}
+.insight-box strong{color:var(--accent3);}
+
+.warn-box{background:rgba(255,217,61,.04);border:1px solid rgba(255,217,61,.18);border-left:3px solid var(--accent4);border-radius:4px;padding:13px 16px;margin:13px 0;font-size:.84rem;color:#ccc8a8;line-height:1.7;}
+.warn-box .wb-label{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--accent4);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;display:block;}
+
+.real-box{background:rgba(0,255,179,.03);border:1px solid rgba(0,255,179,.14);border-left:3px solid var(--accent);border-radius:4px;padding:13px 16px;margin:13px 0;font-size:.84rem;color:#a0ccc0;line-height:1.7;}
+.real-box .rb-label{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;display:block;}
+
+/* ===== STUDY STEPS ===== */
+.ssteps{list-style:none;display:flex;flex-direction:column;gap:13px;}
+.sstep{display:flex;gap:14px;align-items:flex-start;}
+.sn{background:rgba(0,255,179,.1);border:1px solid rgba(0,255,179,.22);color:var(--accent);font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;min-width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.sc{flex:1;}
+.st{font-weight:700;font-size:.86rem;color:var(--text);display:block;margin-bottom:3px;}
+.sd{font-size:.79rem;color:var(--muted);line-height:1.55;}
+.sd em{color:var(--accent4);font-style:normal;}
+
+/* ===== KEY POINTS ===== */
+.keypoints{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.kp{background:var(--tag-bg);border:1px solid var(--border);border-radius:4px;padding:12px 14px;}
+.kp-label{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;}
+.kp-val{font-size:.83rem;font-weight:700;color:var(--text);}
+.kp-val.accent{color:var(--accent);}
+.kp-val.yellow{color:var(--accent4);}
+.kp-val.red{color:var(--accent2);}
+.kp-val.blue{color:var(--accent3);}
+
+/* ===== COMPLEXITY PILLS ===== */
+.cpx-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.cpx{font-family:'Space Mono',monospace;font-size:.73rem;padding:5px 13px;border-radius:3px;border:1px solid;}
+.cpx-g{color:var(--accent);border-color:rgba(0,255,179,.3);background:rgba(0,255,179,.07);}
+.cpx-y{color:var(--accent4);border-color:rgba(255,217,61,.3);background:rgba(255,217,61,.07);}
+.cpx-r{color:var(--accent2);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.07);}
+.cpx-b{color:var(--accent3);border-color:rgba(123,143,255,.3);background:rgba(123,143,255,.07);}
+
+/* ===== PRACTICE PROBLEMS ===== */
+.prob-list{display:flex;flex-direction:column;gap:8px;}
+.prob{background:var(--tag-bg);border:1px solid var(--border);border-radius:4px;padding:12px 15px;text-decoration:none;display:block;transition:all .2s;}
+.prob:hover{border-color:var(--accent3);transform:translateX(5px);}
+.prob-top{display:flex;align-items:center;gap:10px;margin-bottom:5px;}
+.diff{font-family:'Space Mono',monospace;font-size:.6rem;font-weight:700;padding:2px 9px;border-radius:2px;flex-shrink:0;}
+.easy{background:rgba(0,255,179,.1);color:var(--accent);}
+.med{background:rgba(255,217,61,.1);color:var(--accent4);}
+.hard{background:rgba(255,107,107,.1);color:var(--accent2);}
+.prob-name{font-size:.86rem;font-weight:700;color:var(--text);flex:1;}
+.prob-arrow{color:var(--accent3);font-size:.8rem;}
+.prob-why{font-size:.75rem;color:var(--muted);margin-top:3px;}
+.prob-pattern{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--accent5);margin-top:4px;}
+
+/* ===== SUMMARY CARD ===== */
+.summary-card{background:linear-gradient(135deg,rgba(0,255,179,.06),rgba(123,143,255,.06));border:1px solid rgba(0,255,179,.2);border-radius:6px;padding:18px 20px;margin:14px 0;}
+.summary-card h4{font-size:.95rem;font-weight:800;color:var(--accent);margin-bottom:10px;}
+.summary-card ul{list-style:none;}
+.summary-card ul li{font-size:.82rem;color:#c0c0d8;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:flex-start;gap:8px;line-height:1.55;}
+.summary-card ul li::before{content:'→';color:var(--accent);font-family:'Space Mono',monospace;font-size:.72rem;flex-shrink:0;margin-top:2px;}
+.summary-card ul li:last-child{border-bottom:none;}
+
+/* ===== PATTERN BOX ===== */
+.pattern-box{background:rgba(191,127,255,.05);border:1px solid rgba(191,127,255,.2);border-radius:4px;padding:13px 16px;margin:12px 0;}
+.pb-label{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--accent5);letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px;}
+.pb-text{font-size:.82rem;color:#c0b8d8;line-height:1.65;}
+.pb-text strong{color:var(--accent5);}
+
+/* ===== INTERVIEW CARD ===== */
+.interview-tips{display:flex;flex-direction:column;gap:9px;}
+.itip{background:var(--tag-bg);border:1px solid var(--border);border-radius:4px;padding:12px 14px;display:flex;gap:12px;}
+.itip-num{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--accent4);font-weight:700;flex-shrink:0;margin-top:2px;}
+.itip-body{}
+.itip-title{font-weight:700;font-size:.84rem;color:var(--text);margin-bottom:3px;}
+.itip-text{font-size:.78rem;color:var(--muted);line-height:1.55;}
+
+/* ===== DIVIDER IN MODAL ===== */
+.mdiv{border:none;border-top:1px solid var(--border);margin:20px 0;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:640px){
+  .tips-grid{grid-template-columns:1fr;}
+  .topic-grid{grid-template-columns:1fr 1fr;}
+  .drawer{width:100vw;}
+  .keypoints{grid-template-columns:1fr;}
+  .modal-tabs .mtab{font-size:.6rem;padding:6px 10px;}
+}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav class="sticky-nav">
+  <span class="nav-logo">DSA ROADMAP</span>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#bigocheat">Big-O</a>
+  <a href="#tracker">Tracker</a>
+  <a href="#resources">Resources</a>
+  <a href="#interview">Interview</a>
+</nav>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" data-action="close-drawer"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <button class="drawer-close" data-action="close-drawer">✕</button>
+    <span class="drawer-icon" id="dIcon">📐</span>
+    <div class="drawer-title-block">
+      <div class="drawer-title" id="dTitle">Topic</div>
+      <div class="drawer-phase" id="dPhase">Phase 1 · Foundations</div>
+    </div>
+    <span class="drawer-badge tg" id="dBadge">P1</span>
+  </div>
+  <div class="drawer-body">
+    <div class="modal-tabs" id="modalTabs"></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">// CS211 · DATA STRUCTURES &amp; ALGORITHMS · ROADMAP</div>
+    <h1>Master <span class="g1">DSA</span><br>Like a <span class="g2">Pro Engineer</span></h1>
+    <p class="hero-sub">CS211 · Interviews · Real-World Implementation</p>
+    <p class="click-hint-hero"><span>Click any topic card for full deep-dive →</span></p>
+    <div class="mentor-note">
+      💬 <strong>Your mentor says:</strong> Every topic card below opens a complete learning module — full concept explanation, research-backed study strategy, visual pseudocode, key summary, interview tips, and direct LeetCode practice problems with reasons why each one matters. This is your complete DSA learning system. Don't rush. Build depth.
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Phases</span></div>
+    <div class="stat"><span class="stat-num">20</span><span class="stat-label">Topics</span></div>
+    <div class="stat"><span class="stat-num">80+</span><span class="stat-label">LC Problems</span></div>
+    <div class="stat"><span class="stat-num">6mo</span><span class="stat-label">To Mastery</span></div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">ROI</span></div>
+  </div>
+
+  <!-- ====== ROADMAP ====== -->
+  <div id="roadmap" class="section-head">
+    <div class="section-label">// THE ROADMAP</div>
+    <h2>5 Phases to Full Mastery</h2>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase open" data-phase="1">
+    <div class="phase-header" data-action="toggle-phase">
+      <span class="phase-num">PHASE 01</span>
+      <div class="phase-title-wrap">
+        <span class="phase-title">Foundations &amp; Mathematical Thinking</span>
+        <span class="phase-subtitle">The language of DSA — skip this at your peril</span>
+      </div>
+      <div class="phase-meta">
+        <span class="phase-duration">Weeks 1–3</span>
+        <span class="phase-chevron">▾</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-desc"><strong>Why this comes first:</strong> Big-O is the vocabulary every engineer uses to discuss performance. Recursion is the mechanism that powers trees, graphs, and DP. Students who rush past this hit a wall in Phase 3. Invest here — it pays compound interest for the rest of your career.</div>
+      <div class="topic-grid">
+        <div class="topic-card" data-topic="bigo">
+          <div class="tc-top"><span class="tc-icon">📐</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Big-O Notation</span>
+          <span class="tc-note">Time &amp; space complexity, asymptotic analysis</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="recursion">
+          <div class="tc-top"><span class="tc-icon">🔁</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Recursion</span>
+          <span class="tc-note">Base cases, call stack, tree of calls</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="math">
+          <div class="tc-top"><span class="tc-icon">➕</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Math Foundations</span>
+          <span class="tc-note">Logs, modular arithmetic, primes, combinatorics</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="framework">
+          <div class="tc-top"><span class="tc-icon">🧠</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Problem-Solving Framework</span>
+          <span class="tc-note">Understand → Pattern → Plan → Code → Review</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd"></span><span class="dd"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase" data-phase="2">
+    <div class="phase-header" data-action="toggle-phase">
+      <span class="phase-num">PHASE 02</span>
+      <div class="phase-title-wrap">
+        <span class="phase-title">Core Data Structures</span>
+        <span class="phase-subtitle">The bedrock — every real system is built on these</span>
+      </div>
+      <div class="phase-meta">
+        <span class="phase-duration">Weeks 4–8</span>
+        <span class="phase-chevron">▾</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-desc"><strong>The bedrock of computing.</strong> Arrays, linked lists, stacks, queues, hash tables, trees, heaps — these are the building blocks of every application, database, and operating system ever written. CS211 tests these deeply. Every interview begins here.</div>
+      <div class="topic-grid">
+        <div class="topic-card" data-topic="arrays">
+          <div class="tc-top"><span class="tc-icon">📦</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Arrays &amp; Strings</span>
+          <span class="tc-note">Two pointers, sliding window, prefix sums</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="linkedlist">
+          <div class="tc-top"><span class="tc-icon">🔗</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Linked Lists</span>
+          <span class="tc-note">Singly, doubly, Floyd's cycle detection</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="stacks">
+          <div class="tc-top"><span class="tc-icon">📚</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Stacks &amp; Queues</span>
+          <span class="tc-note">LIFO, FIFO, monotonic stack, deque</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="hashtables">
+          <div class="tc-top"><span class="tc-icon">#️⃣</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Hash Tables</span>
+          <span class="tc-note">Hashing, collision resolution, O(1) ops</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="trees">
+          <div class="tc-top"><span class="tc-icon">🌲</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Trees &amp; BST</span>
+          <span class="tc-note">Binary trees, BST ops, traversals, AVL intro</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="heaps">
+          <div class="tc-top"><span class="tc-icon">⛰️</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Heaps &amp; Priority Queues</span>
+          <span class="tc-note">Min/max heap, heapify, Top-K pattern</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd y"></span></div>
+        </div>
+        <div class="topic-card" data-topic="graphs">
+          <div class="tc-top"><span class="tc-icon">🕸️</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Graphs (Introduction)</span>
+          <span class="tc-note">Adjacency list/matrix, directed, weighted</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase" data-phase="3">
+    <div class="phase-header" data-action="toggle-phase">
+      <span class="phase-num">PHASE 03</span>
+      <div class="phase-title-wrap">
+        <span class="phase-title">Core Algorithms</span>
+        <span class="phase-subtitle">Sorting, searching, traversal — algorithms that power everything</span>
+      </div>
+      <div class="phase-meta">
+        <span class="phase-duration">Weeks 9–14</span>
+        <span class="phase-chevron">▾</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-desc"><strong>Where data structures come alive.</strong> Sorting algorithms teach design paradigms. BFS and DFS power navigation systems, social networks, and compilers. Dijkstra's algorithm runs inside Google Maps. Topological sort is how npm installs packages. <em>Visualize every algorithm you study.</em></div>
+      <div class="topic-grid">
+        <div class="topic-card" data-topic="sorting">
+          <div class="tc-top"><span class="tc-icon">🔢</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Sorting Algorithms</span>
+          <span class="tc-note">Bubble, Merge, Quick, Heap sort</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="binarysearch">
+          <div class="tc-top"><span class="tc-icon">🔭</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Binary Search</span>
+          <span class="tc-note">Classic template + answer-space variant</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="bfsdfs">
+          <div class="tc-top"><span class="tc-icon">🗺️</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">BFS &amp; DFS</span>
+          <span class="tc-note">Graph traversal, shortest path (unweighted)</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd y"></span></div>
+        </div>
+        <div class="topic-card" data-topic="shortestpath">
+          <div class="tc-top"><span class="tc-icon">🛣️</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Shortest Path</span>
+          <span class="tc-note">Dijkstra's, Bellman-Ford, Floyd-Warshall</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd r"></span></div>
+        </div>
+        <div class="topic-card" data-topic="topo">
+          <div class="tc-top"><span class="tc-icon">🔄</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Topological Sort</span>
+          <span class="tc-note">Kahn's algorithm, cycle detection in DAGs</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd y"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase" data-phase="4">
+    <div class="phase-header" data-action="toggle-phase">
+      <span class="phase-num">PHASE 04</span>
+      <div class="phase-title-wrap">
+        <span class="phase-title">Advanced Problem-Solving Techniques</span>
+        <span class="phase-subtitle">This is where good engineers become great ones</span>
+      </div>
+      <div class="phase-meta">
+        <span class="phase-duration">Weeks 15–20</span>
+        <span class="phase-chevron">▾</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-desc"><strong>The interview differentiators.</strong> Dynamic Programming is the single hardest topic in DSA — and the most rewarding to master. Greedy and Backtracking complete your algorithmic toolkit. Sliding window converts O(n²) to O(n) on dozens of problems. These topics appear in every FAANG-level interview.</div>
+      <div class="topic-grid">
+        <div class="topic-card" data-topic="twopointers">
+          <div class="tc-top"><span class="tc-icon">📍</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Two Pointers &amp; Sliding Window</span>
+          <span class="tc-note">O(n²) → O(n) on arrays &amp; strings</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd"></span></div>
+        </div>
+        <div class="topic-card" data-topic="greedy">
+          <div class="tc-top"><span class="tc-icon">💡</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Greedy Algorithms</span>
+          <span class="tc-note">Local optimal → global optimal proofs</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd y"></span></div>
+        </div>
+        <div class="topic-card" data-topic="dp">
+          <div class="tc-top"><span class="tc-icon">🧩</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Dynamic Programming</span>
+          <span class="tc-note">Memoization, tabulation, 5 key patterns</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd r"></span></div>
+        </div>
+        <div class="topic-card" data-topic="backtracking">
+          <div class="tc-top"><span class="tc-icon">🔙</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Backtracking</span>
+          <span class="tc-note">Constrained DFS, decision trees, pruning</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd r"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase" data-phase="5">
+    <div class="phase-header" data-action="toggle-phase">
+      <span class="phase-num">PHASE 05</span>
+      <div class="phase-title-wrap">
+        <span class="phase-title">Real-World &amp; System-Level DSA</span>
+        <span class="phase-subtitle">How DSA lives inside databases, compilers, and networks</span>
+      </div>
+      <div class="phase-meta">
+        <span class="phase-duration">Weeks 21–24+</span>
+        <span class="phase-chevron">▾</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-desc"><strong>Beyond the classroom.</strong> Tries power Google's autocomplete. Union-Find runs inside Kruskal's MST used in network engineering. Bit manipulation is the secret weapon of competitive programmers and systems engineers. This is where DSA meets real engineering.</div>
+      <div class="topic-grid">
+        <div class="topic-card" data-topic="tries">
+          <div class="tc-top"><span class="tc-icon">🗃️</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Tries (Prefix Trees)</span>
+          <span class="tc-note">Autocomplete, spell-check, IP routing</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd y"></span></div>
+        </div>
+        <div class="topic-card" data-topic="unionfind">
+          <div class="tc-top"><span class="tc-icon">🔀</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Union-Find (DSU)</span>
+          <span class="tc-note">Path compression, union by rank, MST</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd r"></span></div>
+        </div>
+        <div class="topic-card" data-topic="bitmanip">
+          <div class="tc-top"><span class="tc-icon">🌊</span><span class="tc-open">OPEN ↗</span></div>
+          <span class="tc-name">Bit Manipulation</span>
+          <span class="tc-note">XOR tricks, bitmask DP, low-level ops</span>
+          <div class="diff-dots"><span class="dd on"></span><span class="dd on"></span><span class="dd y"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- BIG-O TABLE -->
+  <div id="bigocheat" class="section-head">
+    <div class="section-label">// COMPLEXITY REFERENCE</div>
+    <h2>Big-O Cheat Sheet</h2>
+  </div>
+  <table class="cheat-table">
+    <thead><tr><th>Structure / Algorithm</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th><th>Space</th></tr></thead>
+    <tbody>
+      <tr><td>Array</td><td><span class="ol ob">O(1)</span></td><td><span class="ol oo">O(n)</span></td><td><span class="ol oo">O(n)</span></td><td><span class="ol oo">O(n)</span></td><td><span class="ol oo">O(n)</span></td></tr>
+      <tr><td>Linked List</td><td><span class="ol oo">O(n)</span></td><td><span class="ol oo">O(n)</span></td><td><span class="ol ob">O(1)</span></td><td><span class="ol ob">O(1)</span></td><td><span class="ol oo">O(n)</span></td></tr>
+      <tr><td>Hash Table (avg)</td><td><span class="ol ob">O(1)</span></td><td><span class="ol ob">O(1)</span></td><td><span class="ol ob">O(1)</span></td><td><span class="ol ob">O(1)</span></td><td><span class="ol oo">O(n)</span></td></tr>
+      <tr><td>BST (balanced)</td><td><span class="ol og">O(log n)</span></td><td><span class="ol og">O(log n)</span></td><td><span class="ol og">O(log n)</span></td><td><span class="ol og">O(log n)</span></td><td><span class="ol oo">O(n)</span></td></tr>
+      <tr><td>Heap (binary)</td><td><span class="ol oo">O(n)</span></td><td><span class="ol oo">O(n)</span></td><td><span class="ol og">O(log n)</span></td><td><span class="ol og">O(log n)</span></td><td><span class="ol oo">O(n)</span></td></tr>
+      <tr><td>Trie</td><td><span class="ol og">O(m)</span></td><td><span class="ol og">O(m)</span></td><td><span class="ol og">O(m)</span></td><td><span class="ol og">O(m)</span></td><td><span class="ol or">O(n·m)</span></td></tr>
+      <tr><td>Bubble / Selection / Insertion Sort</td><td colspan="4" style="text-align:center"><span class="ol or">O(n²)</span> time</td><td><span class="ol ob">O(1)</span></td></tr>
+      <tr><td>Merge Sort</td><td colspan="4" style="text-align:center"><span class="ol og">O(n log n)</span> always</td><td><span class="ol oo">O(n)</span></td></tr>
+      <tr><td>Quick Sort</td><td colspan="4" style="text-align:center"><span class="ol og">O(n log n)</span> avg · <span class="ol or">O(n²)</span> worst</td><td><span class="ol og">O(log n)</span></td></tr>
+      <tr><td>Heap Sort</td><td colspan="4" style="text-align:center"><span class="ol og">O(n log n)</span> always</td><td><span class="ol ob">O(1)</span></td></tr>
+      <tr><td>BFS / DFS</td><td colspan="4" style="text-align:center"><span class="ol oo">O(V + E)</span></td><td><span class="ol oo">O(V)</span></td></tr>
+      <tr><td>Dijkstra (min-heap)</td><td colspan="4" style="text-align:center"><span class="ol og">O((V+E) log V)</span></td><td><span class="ol oo">O(V)</span></td></tr>
+      <tr><td>Bellman-Ford</td><td colspan="4" style="text-align:center"><span class="ol oo">O(V·E)</span></td><td><span class="ol oo">O(V)</span></td></tr>
+      <tr><td>Binary Search</td><td colspan="4" style="text-align:center"><span class="ol og">O(log n)</span></td><td><span class="ol ob">O(1)</span></td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+
+  <!-- TRACKER -->
+  <div id="tracker" class="section-head">
+    <div class="section-label">// PROGRESS TRACKER</div>
+    <h2>Track Your Mastery</h2>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span id="prog-text">Topics Completed: 0 / 20</span><span id="prog-pct">0%</span></div>
+    <div class="bar-track"><div class="bar-fill" id="prog-bar"></div></div>
+  </div>
+  <div class="checkbox-grid" id="checklist"></div>
+
+  <hr class="divider">
+
+  <!-- RESOURCES -->
+  <div id="resources" class="section-head">
+    <div class="section-label">// CURATED RESOURCES</div>
+    <h2>Best Learning Resources</h2>
+  </div>
+  <div class="resources-grid">
+    <a href="https://leetcode.com" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent4)">⚡ Practice Platform</div><span class="rc-name">LeetCode</span><span class="rc-desc">The #1 interview prep platform. Filter by topic, start Easy, aim for 150–300 problems total. Focus on patterns, not memorisation.</span><span class="rc-link">→ leetcode.com</span></a>
+    <a href="https://neetcode.io" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent)">🗺️ Structured Path</div><span class="rc-name">NeetCode.io</span><span class="rc-desc">150 curated LeetCode problems organised by pattern with free video walkthroughs. Mentor's top recommendation — use this as your daily driver.</span><span class="rc-link">→ neetcode.io</span></a>
+    <a href="https://visualgo.net" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent3)">👁️ Visualisation</div><span class="rc-name">VisuAlgo</span><span class="rc-desc">Watch algorithms execute step by step with animation. Essential for every sorting algorithm, graph traversal, and tree operation you study.</span><span class="rc-link">→ visualgo.net</span></a>
+    <a href="https://cs.usfca.edu/~galles/visualization/Algorithms.html" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent3)">🎬 Animations</div><span class="rc-name">USFCA Data Structure Viz</span><span class="rc-desc">Interactive animations for BST, AVL trees, heaps, and hash tables. Outstanding complement to VisuAlgo for Phase 2 structures.</span><span class="rc-link">→ usfca.edu/~galles</span></a>
+    <a href="https://www.geeksforgeeks.org/data-structures/" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent2)">📖 Reference</div><span class="rc-name">GeeksForGeeks</span><span class="rc-desc">Comprehensive DSA articles with implementations in multiple languages. Best reference for CS211 exam theory and coded examples.</span><span class="rc-link">→ geeksforgeeks.org</span></a>
+    <a href="https://www.coursera.org/specializations/algorithms" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent4)">🎓 Deep Course</div><span class="rc-name">Stanford Algorithms (Coursera)</span><span class="rc-desc">Tim Roughgarden's legendary 4-part course. Gold-standard academic treatment from sorting to NP-completeness. Free to audit.</span><span class="rc-link">→ coursera.org</span></a>
+    <a href="https://www.youtube.com/@NeetCode" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent)">📺 YouTube</div><span class="rc-name">NeetCode YouTube</span><span class="rc-desc">Crystal-clear video walkthroughs for LeetCode problems. Best YouTube channel for interview-level DSA. Watch alongside practicing.</span><span class="rc-link">→ youtube.com/@NeetCode</span></a>
+    <a href="https://www.youtube.com/@WilliamFiset" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent)">📺 YouTube</div><span class="rc-name">William Fiset YouTube</span><span class="rc-desc">Academic-depth graph theory and advanced DSA with animated walkthroughs. Best resource for Phase 3 graph algorithms.</span><span class="rc-link">→ youtube.com/@WilliamFiset</span></a>
+    <a href="https://www.bigocheatsheet.com" target="_blank" class="resource-card"><div class="rc-cat" style="color:var(--accent4)">📊 Reference</div><span class="rc-name">Big-O Cheat Sheet</span><span class="rc-desc">All complexity values at a glance. Bookmark this — you will open it multiple times per week during CS211.</span><span class="rc-link">→ bigocheatsheet.com</span></a>
+  </div>
+
+  <hr class="divider">
+
+  <!-- INTERVIEW TIPS -->
+  <div id="interview" class="section-head">
+    <div class="section-label">// REAL INTERVIEW STRATEGY</div>
+    <h2>How to Ace Technical Interviews</h2>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-n">01</div><div class="tip-t">Think Out Loud Always</div><div class="tip-d">Interviewers hire based on reasoning process, not just final answers. Narrate everything: "I'm considering two pointers here because the array is sorted and I need O(1) space..." Silence is the biggest red flag in a coding interview.</div></div>
+    <div class="tip-card"><div class="tip-n">02</div><div class="tip-t">Clarify Before Coding</div><div class="tip-d">Spend 3–5 minutes asking questions before writing a line. What are the input constraints? Can values be negative? Is it sorted? Are there duplicates? This is what senior engineers do and it impresses interviewers immediately.</div></div>
+    <div class="tip-card"><div class="tip-n">03</div><div class="tip-t">State Complexity Unprompted</div><div class="tip-d">End every solution: "This runs in O(n log n) time and O(n) space." Don't wait to be asked. This shows you think like an engineer, not just a coder who happened to get the right answer.</div></div>
+    <div class="tip-card"><div class="tip-n">04</div><div class="tip-t">Brute Force → Optimise</div><div class="tip-d">Always propose the brute-force O(n²) solution first, state its complexity, then say "I think we can do better." Walking from naive to optimal is exactly what good engineers do in real design discussions.</div></div>
+    <div class="tip-card"><div class="tip-n">05</div><div class="tip-t">Pattern Recognition Over Memorisation</div><div class="tip-d">Learn 15 patterns: sliding window, two pointers, BFS/DFS, backtracking, DP, etc. When you see a new problem, ask "which pattern does this map to?" This is the skill that separates top performers from everyone else.</div></div>
+    <div class="tip-card"><div class="tip-n">06</div><div class="tip-t">Practice Without Autocomplete</div><div class="tip-d">Write code on paper or a plain text editor once a week. Interviews don't have autocomplete, syntax highlighting, or StackOverflow. Practising under these conditions is the only way to prepare for them.</div></div>
+  </div>
+
+  <hr class="divider">
+  <div class="mentor-note" style="max-width:100%;margin:0 0 60px;">
+    💬 <strong>Final mentor advice:</strong> 45 focused minutes every day beats a 6-hour weekly cram session by a factor of 3 (Cepeda et al., 2006 — spaced practice research). Keep a problem journal: for every hard problem, write the pattern, what tripped you up, and the Big-O. Review it weekly. In 6 months you will not recognise your old self. Now click a topic and go.
+  </div>
+</div>
+
+<footer><div class="container">Built for <strong>CS211 DSA</strong> · Your AI Mentor · Claude by Anthropic</div></footer>
+<script>
+// ============================================================
+// HELPER BUILDERS — return HTML strings (NO nesting issues)
+// ============================================================
+function ms(title, html) {
+  return '<div class="ms"><div class="ms-title">// ' + title + '</div>' + html + '</div>';
+}
+function cbox(label, code) {
+  return '<div class="cbox"><div class="cbox-label">' + label + '</div><pre>' + code + '</pre></div>';
+}
+function insight(label, html) {
+  return '<div class="insight-box"><span class="ib-label">🔬 ' + label + '</span>' + html + '</div>';
+}
+function warn(label, html) {
+  return '<div class="warn-box"><span class="wb-label">⚠️ ' + label + '</span>' + html + '</div>';
+}
+function real(label, html) {
+  return '<div class="real-box"><span class="rb-label">🌍 ' + label + '</span>' + html + '</div>';
+}
+function prob(diff, name, url, why, pattern) {
+  return '<a href="' + url + '" target="_blank" class="prob">'
+    + '<div class="prob-top"><span class="diff ' + diff + '">' + diff.toUpperCase() + '</span>'
+    + '<span class="prob-name">' + name + '</span><span class="prob-arrow">↗</span></div>'
+    + '<div class="prob-why">' + why + '</div>'
+    + (pattern ? '<div class="prob-pattern">Pattern: ' + pattern + '</div>' : '')
+    + '</a>';
+}
+function step(n, title, desc) {
+  return '<li class="sstep"><span class="sn">' + n + '</span><div class="sc">'
+    + '<span class="st">' + title + '</span><span class="sd">' + desc + '</span>'
+    + '</div></li>';
+}
+function kp(label, val, cls) {
+  return '<div class="kp"><div class="kp-label">' + label + '</div>'
+    + '<div class="kp-val ' + (cls||'') + '">' + val + '</div></div>';
+}
+function itip(n, t, d) {
+  return '<div class="itip"><div class="itip-num">' + n + '</div><div class="itip-body">'
+    + '<div class="itip-title">' + t + '</div><div class="itip-text">' + d + '</div>'
+    + '</div></div>';
+}
+function summary(title, items) {
+  return '<div class="summary-card"><h4>📋 ' + title + '</h4><ul>'
+    + items.map(function(i){ return '<li>' + i + '</li>'; }).join('')
+    + '</ul></div>';
+}
+function pattern(label, html) {
+  return '<div class="pattern-box"><div class="pb-label">🔮 ' + label + '</div>'
+    + '<div class="pb-text">' + html + '</div></div>';
+}
+function probList(probs) { return '<div class="prob-list">' + probs + '</div>'; }
+function stepsWrap(steps) { return '<ul class="ssteps">' + steps + '</ul>'; }
+function kpGrid(kps) { return '<div class="keypoints">' + kps + '</div>'; }
+function iRow(tips) { return '<div class="interview-tips">' + tips + '</div>'; }
+function cpxRow(items) { return '<div class="cpx-row">' + items.map(function(i){ return '<span class="cpx '+i[0]+'">' + i[1] + '</span>'; }).join('') + '</div>'; }
+
+// ============================================================
+// TOPIC DATA
+// ============================================================
+var T = {};
+
+// ─── BIG-O ───────────────────────────────────────────────────
+T.bigo = {
+  icon:'📐', title:'Big-O Notation', phase:'Phase 1 · Foundations', badge:'P1', badgeClass:'tg',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    // 0 — Concept
+    ms('What Is Big-O & Why It Matters',
+      '<p class="mtext">Big-O notation is the <strong>mathematical language engineers use to describe algorithm efficiency</strong>. It expresses how runtime or memory grows as input size <em>n</em> grows — ignoring constants and lower-order terms. It answers: if I double the input, does work double? Quadruple? Stay the same?</p>'
+      + insight('Research Foundation (Knuth, TAOCP 1968)', 'Big-O gives a shared vocabulary for comparing growth rates. f(n) is O(g(n)) if there exist constants c and n₀ such that f(n) ≤ c·g(n) for all n ≥ n₀. We drop constants because they don\'t change the <strong>growth shape</strong>.')
+      + cbox('Growth classes — best to worst', 'O(1)        Constant      → arr[i], hash lookup\nO(log n)    Logarithmic   → binary search\nO(n)        Linear        → single loop\nO(n log n)  Linearithmic  → merge sort\nO(n²)       Quadratic     → nested loops\nO(2ⁿ)       Exponential   → recursive subsets\nO(n!)       Factorial     → all permutations\n\nRule: ALWAYS drop constants and lower-order terms\n  3n² + 5n + 100  →  O(n²)\n  100n + log n    →  O(n)')
+      + warn('Common Misconception', 'Big-O is about <strong>asymptotic growth</strong>, not absolute speed. O(n) can be slower than O(n²) for tiny inputs if constants differ. Always state both <strong>time AND space</strong> complexity.')
+    ),
+    // 1 — Study Strategy
+    ms('Research-Backed Study Strategy',
+      stepsWrap(
+        step(1,'Visualise the growth curves first','Plot O(1), O(log n), O(n), O(n²) on Desmos.com. Seeing O(n²) explode vs O(n log n) builds intuition no amount of reading can. <em>Bjork (1994) — understanding structure beats memorising labels.</em>')
+        + step(2,'Derive Big-O for code you already wrote','Take any loop from a CS211 assignment and count operations. Practising on familiar code accelerates transfer learning (Bransford et al., 2000).')
+        + step(3,'Drop constants aloud while practising','Say out loud: "3n² + 2n + 5 — dominant term is n², constants dropped → O(n²)." Verbalisation strengthens procedural memory.')
+        + step(4,'Anki spaced-repetition flashcards','One card per structure: "Hash table search?" → O(1). Cepeda et al. (2006) showed spaced repetition is 100–300% more effective than massed practice.')
+        + step(5,'Predict before Googling','Before looking up an algorithm\'s complexity, attempt to derive it. Active prediction dramatically improves retention (Roediger & Karpicke, 2006).')
+      )
+      + insight('Weekly Habit', 'Every function you write for CS211, a project, or practice — state its Big-O before moving on. This builds the reflex until it becomes automatic in interviews.')
+    ),
+    // 2 — Key Summary
+    ms('Key Summary',
+      kpGrid(
+        kp('Time Complexity','How runtime scales with n','accent')
+        + kp('Space Complexity','How memory usage scales with n','blue')
+        + kp('Best Case (Ω)','Lower bound — minimum work','accent')
+        + kp('Worst Case (O)','Upper bound — max work','red')
+        + kp('Rule #1','Drop constants: 5n = O(n)','')
+        + kp('Rule #2','Drop lower terms: n²+n = O(n²)','')
+        + kp('Log base irrelevant','log₂n = O(log n)','')
+        + kp('Space includes','Recursive call stack depth','yellow')
+      )
+      + summary('The 7 Complexities Every CS211 Student Must Know', [
+        '<strong>O(1)</strong> — Constant: array index, hash lookup. Does not grow with input.',
+        '<strong>O(log n)</strong> — Logarithmic: binary search. Halves the problem each step.',
+        '<strong>O(n)</strong> — Linear: single loop. Work grows proportionally with input.',
+        '<strong>O(n log n)</strong> — Linearithmic: merge sort. The comparison-sort optimum.',
+        '<strong>O(n²)</strong> — Quadratic: nested loops. Becomes slow fast — avoid for large n.',
+        '<strong>O(2ⁿ)</strong> — Exponential: recursive subsets. Only feasible for tiny inputs.',
+        '<strong>O(n!)</strong> — Factorial: all permutations. Impractical beyond ~12 elements.'
+      ])
+      + real('Real-World Impact', 'Google serves ~8.5 billion searches/day. O(log n) B-tree lookup vs O(n) linear scan is the difference between milliseconds and seconds per query. Big-O is not academic — it\'s product quality.')
+    ),
+    // 3 — Interview Tips
+    ms('Interview Tips',
+      iRow(
+        itip('→','Always state BOTH time AND space','Most students only give time complexity. Senior engineers immediately ask about space. Say both unprompted: "This is O(n log n) time and O(n) space."')
+        + itip('→','Best vs worst case when relevant','Quick Sort: O(n log n) average, O(n²) worst. Hash tables: O(1) average, O(n) worst with collisions. Knowing edge cases signals depth.')
+        + itip('→','Amortised for dynamic arrays','Appending is O(1) amortised, not O(1) always (occasional O(n) resize). This comes up in system design interviews.')
+        + itip('→','Space includes the call stack','A recursive function with O(n) depth uses O(n) stack space even with no arrays. Count recursion depth.')
+      )
+    ),
+    // 4 — Practice
+    ms('Practice Problems',
+      probList(
+        prob('easy','Running Sum of 1D Array','https://leetcode.com/problems/running-sum-of-1d-array/','Identify O(n) time pattern. Then ask: can we do it in O(1) space?','Prefix sum')
+        + prob('easy','Two Sum','https://leetcode.com/problems/two-sum/','Compare O(n²) brute force vs O(n) hash map. The complexity reduction IS the lesson.','Hash map')
+        + prob('easy','Best Time to Buy and Sell Stock','https://leetcode.com/problems/best-time-to-buy-and-sell-stock/','Reduce nested O(n²) to O(n) single pass. Classic optimisation exercise.','Single pass')
+        + prob('easy','Contains Duplicate','https://leetcode.com/problems/contains-duplicate/','O(n log n) sort approach vs O(n) hash set. Compare and state trade-offs.','Hash set')
+      )
+    )
+  ]
+};
+
+// ─── RECURSION ────────────────────────────────────────────────
+T.recursion = {
+  icon:'🔁', title:'Recursion', phase:'Phase 1 · Foundations', badge:'P1', badgeClass:'tg',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('What Is Recursion & Why It Matters',
+      '<p class="mtext">Recursion is when a function <strong>calls itself</strong> with a smaller version of the problem until it reaches a base case. It underlies tree traversal, divide-and-conquer, backtracking, and dynamic programming. Master this now — it appears in 60%+ of DSA topics.</p>'
+      + insight('The Trust Principle (Sussman & Abelson, SICP)', 'The key mental leap: <strong>trust the recursion</strong>. Your job is only: (1) define the base case, (2) define the smaller subproblem, (3) assume the recursion handles the rest. Experts do not trace every call — they trust the definition.')
+      + cbox('Anatomy of every recursive function',
+        'function factorial(n):\n  // BASE CASE — stop condition\n  if n == 0 or n == 1: return 1\n\n  // RECURSIVE CASE — smaller subproblem\n  return n * factorial(n - 1)\n\n// Call trace for factorial(4):\n// factorial(4) → 4 * factorial(3)\n//   factorial(3) → 3 * factorial(2)\n//     factorial(2) → 2 * factorial(1)\n//       factorial(1) → 1  [BASE CASE]\n//     returns: 2*1 = 2\n//   returns: 3*2 = 6\n// returns: 4*6 = 24')
+      + warn('Stack Overflow', 'Every recursive call adds a frame to the call stack. O(n) depth = O(n) space. Python default recursion limit is 1,000. For deep problems, convert to iteration or use sys.setrecursionlimit.')
+    ),
+    ms('Research-Backed Study Strategy',
+      stepsWrap(
+        step(1,'Draw the call tree by hand for every function','Externalising working memory via drawing reduces cognitive load (Sweller, 1988). For factorial(4), draw each stack frame. For fib(5), draw the full binary tree.')
+        + step(2,'Master 3 canonical examples first','Factorial (linear), Fibonacci (tree recursion), recursive binary search (log depth). These cover every shape of recursion. Do not move on until all three are second-nature.')
+        + step(3,'Ask: "What is the smallest version of this problem?"','The answer IS the base case. This single question unlocks recursive thinking for any problem.')
+        + step(4,'Memoize every tree-recursive function','After implementing fib recursively, add a cache. This bridges recursion → DP. Do it on: Fibonacci, Climbing Stairs, Coin Change.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Base Case','Stop condition — no recursive call','accent')
+        + kp('Recursive Case','Smaller subproblem — must converge','blue')
+        + kp('Call Stack Depth','= Space complexity','yellow')
+        + kp('Tree Recursion','2+ calls → exponential without memo','red')
+      )
+      + summary('The 4 Rules of Clean Recursion', [
+        '<strong>Every recursion must have a base case</strong> — without one, you get infinite recursion.',
+        '<strong>Each call must make progress</strong> — the subproblem must be strictly smaller.',
+        '<strong>Trust the recursion</strong> — assume it works correctly for smaller inputs.',
+        '<strong>Memoize tree recursion</strong> — 2+ recursive calls on same inputs needs caching.'
+      ])
+      + pattern('The Universal Recursion Template',
+        '<strong>def solve(problem):</strong><br>if is_base_case(problem): return base_result<br>smaller = make_smaller(problem)<br>sub_result = solve(smaller)<br>return combine(problem, sub_result)')
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','State base case first, always','Begin every recursive problem: "My base case is X." This shows structure and catches infinite recursion bugs before coding.')
+        + itip('→','Mention call stack space complexity','Recursive DFS on a tree of height h uses O(h) stack space. For balanced tree: O(log n). For skewed: O(n). Always mention this.')
+        + itip('→','Offer the iterative version','Say: "I can also write this iteratively using an explicit stack, which avoids stack overflow for very large inputs." Shows trade-off awareness.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Fibonacci Number','https://leetcode.com/problems/fibonacci-number/','Start naive recursive, observe exponential time, then memoize. Teaches recursion + memo + DP in one problem.','Tree recursion → memo')
+        + prob('easy','Climbing Stairs','https://leetcode.com/problems/climbing-stairs/','The bridge from recursion to DP. Essential.','Linear recursion → DP')
+        + prob('easy','Reverse Linked List','https://leetcode.com/problems/reverse-linked-list/','Implement recursively. Watch how the call stack unwinds to reverse direction.','Linear recursion on list')
+        + prob('easy','Merge Two Sorted Lists','https://leetcode.com/problems/merge-two-sorted-lists/','Beautiful two-choice recursive structure.','Divide and recurse')
+        + prob('easy','Maximum Depth of Binary Tree','https://leetcode.com/problems/maximum-depth-of-binary-tree/','Core tree recursion: solve left, solve right, combine. 3 lines when you understand it.','Tree recursion')
+      )
+    )
+  ]
+};
+
+// ─── MATH ────────────────────────────────────────────────────
+T.math = {
+  icon:'➕', title:'Math Foundations for DSA', phase:'Phase 1 · Foundations', badge:'P1', badgeClass:'tg',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('What Math You Actually Need',
+      '<p class="mtext">You don\'t need calculus. You need <strong>logarithms, modular arithmetic, prime numbers, and combinatorics basics</strong>. These appear directly in algorithm analysis and implementation.</p>'
+      + cbox('Essential relationships to know cold',
+        'Logarithms:\n  log₂(1024) = 10   → binary search on 1024 items: 10 steps!\n  log₂(10⁶) ≈ 20   → only 20 comparisons for 1 million items\n  log₂(10⁹) ≈ 30   → 30 comparisons for 1 BILLION items\n\nModular Arithmetic:\n  a % m = remainder of a ÷ m\n  (a + b) % m = ((a%m) + (b%m)) % m\n  (a * b) % m = ((a%m) * (b%m)) % m\n\nGrowth ordering (n → ∞):\n  n! >> 2ⁿ >> nᵏ >> n log n >> n >> log n >> 1')
+      + real('Why This Matters in Real Systems', 'The SHA-256 hash function (every HTTPS connection) uses modular arithmetic over 2³² space. B-tree database indexes use logarithmic depth. log₂ growth is WHY engineers confidently say "we can search 1 billion rows in ~30 comparisons."')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Derive log₂(n) for common values from memory','Practice: log₂(32)? log₂(256)? log₂(1024)? Answer: 5, 8, 10. These come up constantly when analysing binary search and balanced trees.')
+        + step(2,'Practice modular arithmetic in code','Implement a simple hash function using mod. Implement a circular buffer. These make mod concrete rather than abstract.')
+        + step(3,'Study the Sieve of Eratosthenes','The most elegant math algorithm for CS. Implement it. Teaches: nested loop optimisation, crossing off multiples, O(n log log n) complexity analysis.')
+      )
+    ),
+    ms('Key Summary',
+      summary('Math Topics That Directly Impact DSA', [
+        '<strong>Logarithms</strong> — explain why O(log n) is so powerful. Binary search, balanced trees, binary heap.',
+        '<strong>Modular arithmetic</strong> — hash functions, cyclic data structures, number theory problems.',
+        '<strong>Prime numbers</strong> — cryptography foundations, Sieve of Eratosthenes, factorisation.',
+        '<strong>Combinations/permutations</strong> — analysing backtracking complexity: C(n,k) subsets, n! permutations.',
+        '<strong>Powers of 2</strong> — heap indexes, bitmasks, dynamic array resizing.'
+      ])
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Happy Number','https://leetcode.com/problems/happy-number/','Digit math + cycle detection.','Digit manipulation')
+        + prob('med','Count Primes','https://leetcode.com/problems/count-primes/','Implement Sieve of Eratosthenes — O(n log log n).','Sieve')
+        + prob('med','Pow(x, n)','https://leetcode.com/problems/powx-n/','Fast exponentiation: O(log n) via divide & conquer.','Divide & conquer')
+        + prob('easy','Reverse Integer','https://leetcode.com/problems/reverse-integer/','Digit manipulation + overflow detection.','Math + overflow')
+      )
+    )
+  ]
+};
+
+// ─── FRAMEWORK ───────────────────────────────────────────────
+T.framework = {
+  icon:'🧠', title:'Problem-Solving Framework', phase:'Phase 1 · Foundations', badge:'P1', badgeClass:'tg',
+  tabs:['The Framework','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('The 5-Step Framework',
+      insight('Research Basis', 'Polya (1945) "How to Solve It" + Schoenfeld (1985) showed expert problem solvers follow explicit metacognitive steps. They do not just "see" the answer. This framework replicates that expert behaviour.')
+      + stepsWrap(
+        step(1,'UNDERSTAND — Restate, identify, trace','Restate the problem in your own words. Write inputs, outputs, constraints explicitly. Draw 2–3 worked examples by hand. Identify edge cases: empty, single element, all duplicates, negatives. <strong>Do NOT write code yet.</strong> Rushing here is the #1 cause of wrong solutions.')
+        + step(2,'PATTERN MATCH — What template applies?','Sorted array? → binary search / two pointers. Graph? → BFS/DFS. Optimal subproblems? → DP/greedy. Subarray/substring? → sliding window. All combinations? → backtracking. Pattern recognition is built through deliberate practice — you earn it, not think it.')
+        + step(3,'PLAN — Pseudocode first, real code second','Write your approach in English or pseudocode. Name data structures. State expected complexity. This exposes logical errors before you\'ve spent 30 minutes coding the wrong approach.')
+        + step(4,'CODE — Clean, incremental implementation','Implement clearly with meaningful variable names. Get a working brute-force first — then optimise. A working O(n²) beats a broken O(n).')
+        + step(5,'REVIEW — Test, trace, state complexity','Trace with example inputs. Test edge cases. State final Big-O time AND space. Ask: "Is there a more space-efficient approach?" This step is what professionals do and students skip.')
+      )
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Apply the framework explicitly for first 50 problems','Write each step in comments before coding. Builds the habit until subconscious.')
+        + step(2,'Keep a problem journal','After each session: problem name, pattern used, what tripped you, Big-O. Review weekly. Deliberate reflection (Kolb, 1984) compounds improvement.')
+        + step(3,'25-minute timer before looking at solutions','Productive struggle before seeing a solution dramatically improves learning (Kapur, 2016 — productive failure).')
+      )
+    ),
+    ms('Key Summary',
+      summary('The 5 Steps', [
+        '<strong>Understand</strong> — restate, trace examples, identify edge cases. Never skip.',
+        '<strong>Pattern Match</strong> — sorted → binary/two-pointer; graph → BFS/DFS; substring → sliding window.',
+        '<strong>Plan</strong> — pseudocode the approach, name data structures, state expected complexity.',
+        '<strong>Code</strong> — brute force first, then optimise. Clean names, handle edges.',
+        '<strong>Review</strong> — test with edge cases, trace by hand, state final Big-O.'
+      ])
+    ),
+    ms('Starter Practice — Apply Full Framework',
+      probList(
+        prob('easy','Two Sum','https://leetcode.com/problems/two-sum/','Apply all 5 framework steps explicitly in comments before writing code.','Hash map')
+        + prob('easy','Palindrome Number','https://leetcode.com/problems/palindrome-number/','Edge cases: negative numbers, trailing zeros. Tests step 1 deeply.','Math')
+        + prob('easy','Valid Parentheses','https://leetcode.com/problems/valid-parentheses/','Pattern match to stack. State why stack fits before writing it.','Stack')
+      )
+    )
+  ]
+};
+
+// ─── ARRAYS ──────────────────────────────────────────────────
+T.arrays = {
+  icon:'📦', title:'Arrays & Strings', phase:'Phase 2 · Core Structures', badge:'P2', badgeClass:'tb',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Arrays are <strong>contiguous blocks of memory</strong> where O(1) index access comes from: <em>base_address + index × element_size</em>, computed in a single CPU instruction. Mastering array techniques — especially <em>two pointers</em> and <em>sliding window</em> — solves ~30% of all interview problems.</p>'
+      + cbox('Two-pointer technique (on sorted array)',
+        'left = 0, right = n - 1\nwhile left < right:\n  s = arr[left] + arr[right]\n  if s == target:  return true\n  if s < target:   left++\n  else:            right--\n// Time: O(n)   Space: O(1)')
+      + cbox('Variable sliding window template',
+        'left = 0\nwindow = {}       # track window state\nbest = 0\nfor right in range(len(arr)):\n  # EXPAND: add arr[right] to window\n  update(window, arr[right])\n  # SHRINK: while window violates constraint\n  while not valid(window):\n    remove(window, arr[left])\n    left += 1\n  best = max(best, right - left + 1)\nreturn best   # O(n) — each element enters/exits once')
+      + insight('Pattern Recognition Keywords', '<strong>Sliding window:</strong> "subarray", "substring", "contiguous", "at most K distinct".<br><strong>Two pointers:</strong> "sorted array", "pair summing to target", "palindrome check".')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Learn 4 core patterns in sequence','Two pointers → Sliding window → Prefix sums → Hash map augmentation. Study each with 3 problems before moving on. Blocked practice builds schemas faster than random mixing at the start (Kornell & Bjork, 2008).')
+        + step(2,'Always ask: can I solve this in one pass?','Converting O(n²) nested loops to O(n) single-pass is the core skill of array mastery. Build this reflex on every problem.')
+        + step(3,'Implement a dynamic array from scratch','Write push, pop, get, resize. Understanding when the internal array copies makes you a better user of every standard library.')
+        + step(4,'String problems often disguise array problems','Most string problems are sliding window or two-pointer array problems where elements are characters. Recognise this mapping.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Access / Read','O(1) — direct address computation','accent')
+        + kp('Insert / Delete (middle)','O(n) — must shift elements','red')
+        + kp('Insert / Delete (end)','O(1) amortised','accent')
+        + kp('Search (unsorted)','O(n) linear scan','yellow')
+        + kp('Search (sorted)','O(log n) binary search','blue')
+        + kp('Two Pointers best for','Sorted array, pair sum, palindrome','')
+        + kp('Sliding Window best for','Subarray / substring with condition','')
+        + kp('Prefix Sum best for','Range sum queries in O(1)','')
+      )
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Verify off-by-one errors explicitly','Before submitting: do you use < or <=? Does your window update before or after shrinking? Off-by-one is the #1 bug in array problems.')
+        + itip('→','State whether input can be modified','"I\'m assuming I can sort this — is that acceptable?" This clarification alone impresses interviewers.')
+        + itip('→','Integer overflow in C++/Java','(left + right) / 2 can overflow. Use left + (right - left) / 2. Mentioning this signals experience.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Two Sum','https://leetcode.com/problems/two-sum/','The most-asked interview problem. Hash map for O(n).','Hash map')
+        + prob('easy','Best Time to Buy and Sell Stock','https://leetcode.com/problems/best-time-to-buy-and-sell-stock/','Single-pass O(n): track min so far.','Single pass')
+        + prob('easy','Contains Duplicate','https://leetcode.com/problems/contains-duplicate/','Hash set for O(n) vs O(n log n) sort — state trade-offs.','Hash set')
+        + prob('med','Longest Substring Without Repeating Characters','https://leetcode.com/problems/longest-substring-without-repeating-characters/','Classic variable sliding window.','Sliding window')
+        + prob('med','Product of Array Except Self','https://leetcode.com/problems/product-of-array-except-self/','O(n) no division — prefix and suffix products.','Prefix + suffix')
+        + prob('med','Maximum Subarray','https://leetcode.com/problems/maximum-subarray/','Kadane\'s algorithm — O(n) DP on array. Foundational.','Kadane\'s / DP')
+        + prob('med','3Sum','https://leetcode.com/problems/3sum/','Sort + two pointers. Careful duplicate handling.','Two pointers')
+        + prob('hard','Trapping Rain Water','https://leetcode.com/problems/trapping-rain-water/','Two-pointer approach is the elegant O(1) space solution.','Two pointers')
+      )
+    )
+  ]
+};
+
+// ─── LINKED LIST ─────────────────────────────────────────────
+T.linkedlist = {
+  icon:'🔗', title:'Linked Lists', phase:'Phase 2 · Core Structures', badge:'P2', badgeClass:'tb',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">A linked list is a chain of <strong>nodes</strong>, each containing data and a pointer to the next. Unlike arrays, nodes are not contiguous — each pointer explicitly gives the next address. O(1) insert/delete at a known position, but O(n) access by index.</p>'
+      + cbox('Singly linked list + fast/slow pointer',
+        '# List: 1 → 2 → 3 → 4 → None\n\n# REVERSAL — must know cold:\nprev, curr = None, head\nwhile curr:\n  nxt = curr.next   # 1. save next\n  curr.next = prev  # 2. reverse pointer\n  prev = curr       # 3. advance prev\n  curr = nxt        # 4. advance curr\nreturn prev         # new head\n\n# FAST/SLOW pointer (Floyd\'s):\nslow, fast = head, head\nwhile fast and fast.next:\n  slow = slow.next\n  fast = fast.next.next\n  if slow == fast: return True   # cycle!\n# When fast reaches end → slow is at MIDDLE')
+      + insight('Floyd\'s Cycle Detection', 'Two pointers at 1x and 2x speed detect cycles, find midpoints, and find cycle entry points — all in O(n) time, O(1) space. This single technique solves ~8 interview problems.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Draw every pointer operation before coding','Pointer manipulation is visual. Draw before/after state as boxes and arrows before writing any code. Students who skip this make pointer errors consistently.')
+        + step(2,'Know reversal cold — write it in 60 seconds','Reversing a linked list is a gatekeeper problem. Practice until you can write the iterative version from memory in under 60 seconds.')
+        + step(3,'Master the dummy head node pattern','Prepend a dummy node before operating. Eliminates special cases for empty and single-node lists, simplifying code by ~30%.')
+        + step(4,'Learn Floyd\'s as a pattern, not a trick','Fast/slow pointer is a design pattern, not a one-off. It solves: cycle detection, midpoint finding, cycle start finding, and more.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Access by index','O(n) — must traverse','red')
+        + kp('Insert at known node','O(1) — just update pointers','accent')
+        + kp('Delete at known node','O(1) — just update pointers','accent')
+        + kp('Search','O(n) — linear scan','yellow')
+        + kp('Key technique','Fast/slow pointer (Floyd\'s)','blue')
+        + kp('vs Array','Better: insert/delete mid. Worse: random access','')
+        + kp('Dummy head','Eliminates empty/single-node edge cases','')
+        + kp('Real Use','Hash chaining, adjacency lists, LRU cache','')
+      )
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Always check null before dereferencing','curr.next.val crashes if curr.next is None. Always guard: if curr is None or curr.next is None. This prevents 80% of linked list runtime errors.')
+        + itip('→','Dummy head eliminates edge-case code','dummy = Node(0); dummy.next = head; return dummy.next. Saves 10 lines of if-empty, if-single-node checks.')
+        + itip('→','Mention doubly linked list when relevant','"I\'d use a doubly linked list if I needed O(1) prev access." LRU Cache uses doubly linked list for O(1) move-to-front.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Reverse Linked List','https://leetcode.com/problems/reverse-linked-list/','Must know cold. Write iterative AND recursive.','Pointer reversal')
+        + prob('easy','Linked List Cycle','https://leetcode.com/problems/linked-list-cycle/','Floyd\'s fast/slow pointer introduction.','Fast/slow pointer')
+        + prob('easy','Merge Two Sorted Lists','https://leetcode.com/problems/merge-two-sorted-lists/','Dummy head + pointer weaving.','Dummy head')
+        + prob('easy','Middle of the Linked List','https://leetcode.com/problems/middle-of-the-linked-list/','Fast/slow pointer to find midpoint.','Fast/slow pointer')
+        + prob('med','Remove Nth Node From End of List','https://leetcode.com/problems/remove-nth-node-from-end-of-list/','Two-pointer with n-step gap — one pass O(n).','Two-pointer gap')
+        + prob('med','Reorder List','https://leetcode.com/problems/reorder-list/','Combines find-middle + reverse + merge. Boss fight.','Composite')
+        + prob('med','LRU Cache','https://leetcode.com/problems/lru-cache/','Doubly linked list + hash map = O(1) get/put. Real-world design.','Doubly linked + hash')
+      )
+    )
+  ]
+};
+
+// ─── STACKS ──────────────────────────────────────────────────
+T.stacks = {
+  icon:'📚', title:'Stacks & Queues', phase:'Phase 2 · Core Structures', badge:'P2', badgeClass:'tb',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext"><strong>Stack (LIFO):</strong> Push/pop from top. Used in: undo systems, browser back-button, function call management, expression parsing, DFS.</p><p class="mtext" style="margin-top:10px"><strong>Queue (FIFO):</strong> Enqueue at back, dequeue from front. Used in: BFS, task scheduling, print queues, message brokers, rate limiters.</p>'
+      + cbox('Stack — valid parentheses (canonical stack problem)',
+        'stack = []\npairs = {\')\':\'(\', \']\':\'[\', \'}\':\'{\' }\nfor char in s:\n  if char in \'([{\':\n    stack.append(char)\n  else:\n    if not stack or stack[-1] != pairs[char]:\n      return False\n    stack.pop()\nreturn len(stack) == 0')
+      + insight('Monotonic Stack', 'A stack maintaining elements in increasing or decreasing order. When pushing, first pop all elements that violate the ordering. This solves "next greater/smaller element" in O(n) vs O(n²) brute force. Appears in: Daily Temperatures, Largest Rectangle in Histogram, Stock Span.')
+      + cbox('Monotonic (decreasing) stack — next greater element',
+        'result = [-1] * len(nums)\nstack = []   # stores indices\nfor i, num in enumerate(nums):\n  while stack and nums[stack[-1]] < num:\n    idx = stack.pop()\n    result[idx] = num   # num is next greater\n  stack.append(i)\nreturn result   # O(n)')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Implement both from scratch','Build Stack with push/pop/peek/isEmpty. Build Queue using two stacks. These are classic interview problems themselves.')
+        + step(2,'Master valid parentheses variations','Extend to: validate with numbers, track depth, return minimum additions. These variations solidify the stack mental model.')
+        + step(3,'Monotonic stack as a separate pattern','After 3–4 basic stack problems, dedicate a full session to monotonic stacks. High-value pattern most students never learn.')
+        + step(4,'Connect queue to BFS','When you study BFS, revisit queues. BFS IS a queue in action. This connection solidifies both.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Stack push/pop','O(1)','accent')
+        + kp('Queue enqueue/dequeue','O(1) with deque','accent')
+        + kp('Stack use cases','DFS, undo, call stack, parsing','blue')
+        + kp('Queue use cases','BFS, scheduling, messaging','blue')
+        + kp('Monotonic stack','Next greater/smaller in O(n)','yellow')
+        + kp('Python stack','list (append/pop)','')
+        + kp('Python queue','collections.deque (appendleft/pop)','')
+        + kp('Real Use','Compilers, OS schedulers, web servers','')
+      )
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Use deque not list for queues in Python','list.pop(0) is O(n). deque.popleft() is O(1). Mentioning this shows standard library depth.')
+        + itip('→','Monotonic stack when you see "next greater/smaller"','These keywords are the trigger. Immediately ask: what ordering should the stack maintain?')
+        + itip('→','Min Stack: keep a parallel min stack','Common design question: O(1) getMin(). Keep a secondary stack that pushes only when new min ≤ current min.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Valid Parentheses','https://leetcode.com/problems/valid-parentheses/','The canonical stack problem. Know it cold.','Stack matching')
+        + prob('easy','Implement Queue using Stacks','https://leetcode.com/problems/implement-queue-using-stacks/','Classic amortised O(1) two-stack trick.','Two stacks')
+        + prob('med','Min Stack','https://leetcode.com/problems/min-stack/','Augmented stack design. Very common interview question.','Parallel stack')
+        + prob('med','Daily Temperatures','https://leetcode.com/problems/daily-temperatures/','Intro to monotonic decreasing stack.','Monotonic stack')
+        + prob('med','Evaluate Reverse Polish Notation','https://leetcode.com/problems/evaluate-reverse-polish-notation/','Stack as expression evaluator — real compiler use case.','Expression stack')
+        + prob('hard','Largest Rectangle in Histogram','https://leetcode.com/problems/largest-rectangle-in-histogram/','Monotonic stack at its hardest. Benchmark problem.','Monotonic stack')
+      )
+    )
+  ]
+};
+
+// ─── HASH TABLES ─────────────────────────────────────────────
+T.hashtables = {
+  icon:'#️⃣', title:'Hash Tables', phase:'Phase 2 · Core Structures', badge:'P2', badgeClass:'tb',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">A hash table maps <strong>keys to values</strong> using a hash function that converts the key to an array index. O(1) average-case insert, search, and delete — the most powerful structure for fast retrieval. Python: dict. Java: HashMap. JS: Map.</p>'
+      + cbox('How hashing works internally',
+        'hash("apple") → 42 % 10 → index 2 → store here\nhash("grape") → 52 % 10 → index 2 → COLLISION!\n\nResolution:\n  Chaining:         index 2 → linked list [apple, grape]\n  Open Addressing:  probe to index 3, 4... until empty\n\nLoad factor α = n / capacity (keep < 0.75 for O(1))\nAverage: O(1)  |  Worst (all collide): O(n)')
+      + insight('The Most Powerful Interview Technique', 'Before every problem ask: <strong>"Can I trade space for time using a hash map?"</strong> If you have a nested loop, there\'s often a hash map solution that does it in one pass. This single question unlocks dozens of O(n) solutions.')
+      + cbox('Frequency map pattern',
+        'freq = {}\nfor item in arr:\n  freq[item] = freq.get(item, 0) + 1\n# Now "how many times does X appear?" → O(1)\n# Solves: anagrams, majority element, histogram')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Understand collision handling for CS211 exams','Know chaining vs open addressing. Know why worst-case is O(n). CS211 will ask this in written exams.')
+        + step(2,'Solve every Two Sum variant in one session','Two Sum, Two Sum II, 4Sum. These cover 90% of the hash table interview pattern.')
+        + step(3,'Master frequency maps on string problems','Character frequency maps solve: Valid Anagram, Group Anagrams, First Unique Character, Min Window Substring.')
+        + step(4,'Know sets vs maps','If you only need existence checking, use a set: O(1) contains/add/remove. Sets solve: Contains Duplicate, Longest Consecutive Sequence.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Search / Insert / Delete','O(1) average','accent')
+        + kp('Worst Case','O(n) — all keys collide','red')
+        + kp('Space','O(n)','yellow')
+        + kp('Key Insight','Trade O(n) space for O(1) time','blue')
+        + kp('Python dict','Insertion-ordered since 3.7','')
+        + kp('Frequency map','count occurrences in O(n)','')
+        + kp('Real Use','DB indexes, caches, symbol tables','')
+        + kp('Load factor','Keep < 0.75 for O(1) ops','')
+      )
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','The "have I seen this before?" pattern','While iterating, check if complement exists in seen hash map. Solves Two Sum, Pair With Target, and more.')
+        + itip('→','Keys can be tuples/strings, not just numbers','In Group Anagrams, sort each word alphabetically and use it as the key. This generalises hash maps far beyond integer keys.')
+        + itip('→','Use Counter and defaultdict in Python','collections.Counter(arr) builds a frequency map in one line. collections.defaultdict(list) handles first-time key appearance cleanly.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Two Sum','https://leetcode.com/problems/two-sum/','Start here. Hash map in its purest form.','Hash map')
+        + prob('easy','Valid Anagram','https://leetcode.com/problems/valid-anagram/','Frequency map pattern.','Frequency map')
+        + prob('med','Group Anagrams','https://leetcode.com/problems/group-anagrams/','HashMap with sorted-string keys.','HashMap + tuple key')
+        + prob('med','Top K Frequent Elements','https://leetcode.com/problems/top-k-frequent-elements/','Frequency map + bucket sort OR heap.','Freq map + sort')
+        + prob('med','Longest Consecutive Sequence','https://leetcode.com/problems/longest-consecutive-sequence/','O(n) using hash set — brilliant insight.','Hash set')
+        + prob('med','Subarray Sum Equals K','https://leetcode.com/problems/subarray-sum-equals-k/','Prefix sum + hash map combo. Very elegant O(n).','Prefix sum + hash')
+      )
+    )
+  ]
+};
+
+// ─── TREES ───────────────────────────────────────────────────
+T.trees = {
+  icon:'🌲', title:'Binary Trees & BST', phase:'Phase 2 · Core Structures', badge:'P2', badgeClass:'tb',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">A binary tree has each node with at most <strong>2 children</strong>. A BST adds: <em>left subtree &lt; node &lt; right subtree</em>, giving O(log n) search in balanced trees. Trees model file systems, HTML DOM, decision trees, and database B-tree indexes.</p>'
+      + cbox('3 Traversal Orders — memorise these cold',
+        '        4\n       / \\\n      2   6\n     / \\\n    1   3\n\nInorder   (L→Root→R): 1,2,3,4,6  ← SORTED for BST!\nPreorder  (Root→L→R): 4,2,1,3,6  ← copy / serialise\nPostorder (L→R→Root): 1,3,2,6,4  ← delete / calculate\nLevel-order (BFS):     4,2,6,1,3  ← uses a queue')
+      + insight('The "Return Value From Subtrees" Pattern', 'The most important tree pattern: <strong>solve left subtree, solve right subtree, combine at current node.</strong> Max Depth = 1 + max(left, right). Diameter, Balanced Tree, Max Path Sum all use this exact structure.')
+      + cbox('BST validation — correct approach (min/max bounds)',
+        'def isValidBST(root, lo=float("-inf"), hi=float("inf")):\n  if not root: return True\n  if root.val <= lo or root.val >= hi: return False\n  return (isValidBST(root.left, lo, root.val) and\n          isValidBST(root.right, root.val, hi))\n\n# Common mistake: only compare with direct parent → WRONG!\n# Must pass down the valid range as you recurse.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Master all 4 traversals recursive AND iterative','Iterative versions (explicit stack) are asked in interviews. Write each from scratch twice.')
+        + step(2,'Master the "return value from subtrees" pattern','Implement: max depth, balanced check, diameter, path sum, max path sum. All five use the same structure. Own the pattern, own the problems.')
+        + step(3,'Never compare BST nodes only with parent','The classic validation mistake. A node must satisfy the full ancestor constraint. Use min/max bounds approach.')
+        + step(4,'Visualise on VisuAlgo','Go to visualgo.net/bst. Watch insert, delete, search. Watch AVL rotations. 20 minutes of visual builds years of intuition.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('BST search/insert/delete','O(log n) balanced, O(n) worst','blue')
+        + kp('Tree height','O(log n) balanced, O(n) skewed','yellow')
+        + kp('DFS traversals','O(n) time, O(h) space','accent')
+        + kp('Level-order BFS','O(n) time, O(w) — w=max width','accent')
+        + kp('Inorder of BST','Always produces sorted order','accent')
+        + kp('Preorder','Root before children — copy/serialise','')
+        + kp('Postorder','Children before root — delete','')
+        + kp('Real Use','DB indexes, expression trees, HTML DOM','')
+      )
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Clarify: BST or generic binary tree?','This completely changes available algorithms. BST: O(log n) ops, inorder = sorted. Generic tree: O(n) for most operations.')
+        + itip('→','State traversal choice and justify','Say: "I\'ll use inorder because this is a BST and inorder gives sorted order, which I need for..." This articulation stands out.')
+        + itip('→','Iterative DFS with explicit stack impresses','Be ready when asked "can you do this without recursion?" Always have the iterative version ready.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Maximum Depth of Binary Tree','https://leetcode.com/problems/maximum-depth-of-binary-tree/','The foundational tree recursion pattern. 3 lines when you understand it.','Return value from subtrees')
+        + prob('easy','Invert Binary Tree','https://leetcode.com/problems/invert-binary-tree/','Classic recursive tree manipulation.','Tree recursion')
+        + prob('easy','Symmetric Tree','https://leetcode.com/problems/symmetric-tree/','Mirror comparison — dual-tree recursion.','Dual recursion')
+        + prob('easy','Path Sum','https://leetcode.com/problems/path-sum/','Accumulate sum along path. Target subtraction trick.','Path tracking')
+        + prob('med','Validate Binary Search Tree','https://leetcode.com/problems/validate-binary-search-tree/','Classic trap: must use min/max bounds not just parent comparison.','BST bounds')
+        + prob('med','Binary Tree Level Order Traversal','https://leetcode.com/problems/binary-tree-level-order-traversal/','BFS on tree. Links Phase 2 to Phase 3.','BFS')
+        + prob('med','Kth Smallest Element in a BST','https://leetcode.com/problems/kth-smallest-element-in-a-bst/','Inorder = sorted. Uses the key BST property directly.','BST inorder')
+        + prob('hard','Binary Tree Maximum Path Sum','https://leetcode.com/problems/binary-tree-maximum-path-sum/','Hardest tree problem. Return different values up vs use locally.','Post-order + global max')
+      )
+    )
+  ]
+};
+
+// ─── HEAPS ───────────────────────────────────────────────────
+T.heaps = {
+  icon:'⛰️', title:'Heaps & Priority Queues', phase:'Phase 2 · Core Structures', badge:'P2', badgeClass:'tb',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">A heap is a <strong>complete binary tree</strong> where every parent ≤ its children (min-heap), so the minimum is always at the root in O(1). Insert and extract-min are O(log n). Stored as an array — no pointers needed.</p>'
+      + cbox('Array-backed heap — parent/child index formula',
+        'Heap array: [1, 3, 5, 7, 9, 8, 6]\n\nFor node at index i:\n  Parent:      (i - 1) // 2\n  Left child:  2*i + 1\n  Right child: 2*i + 2\n\nInsert: append to end → sift UP\nExtract min: swap root with last → remove → sift DOWN\nBuild heap from n items: O(n) — Floyd\'s method, NOT O(n log n)')
+      + insight('The Top-K Pattern', 'To find K largest elements in n numbers: maintain a <strong>min-heap of size K</strong>. Push each; if size &gt; K, pop the min. The heap always contains K largest seen so far. Time: O(n log K). Solves: Top K Frequent, K Closest Points, Kth Largest.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Understand array-backed representation','Heaps are arrays with math. Derive the parent/child index formulas yourself — they follow from level-order layout of a complete tree.')
+        + step(2,'Master the Top-K pattern','Use a min-heap of size K to find K largest. Push each element; if size &gt; K, pop. Practice on 3 different Top-K problems.')
+        + step(3,'Know internals for CS211 exams','For exams: know heapify, sift-up, sift-down, and the O(n) build-heap proof via Floyd\'s method.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Get min/max','O(1) — always at root','accent')
+        + kp('Insert','O(log n) — sift up','blue')
+        + kp('Extract min/max','O(log n) — sift down','blue')
+        + kp('Build heap from array','O(n) — Floyd\'s heapify','accent')
+        + kp('Heap sort','O(n log n) in-place','yellow')
+        + kp('Top-K pattern','Min-heap size K → O(n log K)','accent')
+        + kp('Python','heapq (min-heap only — negate for max)','')
+        + kp('Real Use','Dijkstra\'s, OS scheduling, Huffman coding','')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Kth Largest Element in an Array','https://leetcode.com/problems/kth-largest-element-in-an-array/','Core heap problem. Also learn quickselect O(n) average.','Min-heap size K')
+        + prob('med','Top K Frequent Elements','https://leetcode.com/problems/top-k-frequent-elements/','Frequency map + heap. Very common.','Freq map + heap')
+        + prob('med','K Closest Points to Origin','https://leetcode.com/problems/k-closest-points-to-origin/','Max-heap of size K using negated distances.','Max-heap trick')
+        + prob('med','Task Scheduler','https://leetcode.com/problems/task-scheduler/','Greedy + max-heap. Real scheduling algorithm.','Greedy + heap')
+        + prob('hard','Find Median from Data Stream','https://leetcode.com/problems/find-median-from-data-stream/','Two heaps: max-heap + min-heap. Elegant design.','Two heaps')
+        + prob('hard','Merge K Sorted Lists','https://leetcode.com/problems/merge-k-sorted-lists/','Min-heap to merge K lists. Classic system design component.','Min-heap merge')
+      )
+    )
+  ]
+};
+
+// ─── GRAPHS ──────────────────────────────────────────────────
+T.graphs = {
+  icon:'🕸️', title:'Graphs — Introduction', phase:'Phase 2 · Core Structures', badge:'P2', badgeClass:'tb',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">A graph is a set of <strong>vertices V</strong> connected by <strong>edges E</strong>. Graphs model: road networks, social graphs, the internet, package dependencies, and circuit boards.</p>'
+      + cbox('Representations — when to use each',
+        'Adjacency List (sparse graphs — most interviews):\n  adj = {0:[1,3], 1:[0,2,4], 2:[1], 3:[0,4]}\n  Space: O(V+E)   Edge lookup: O(degree)\n\nAdjacency Matrix (dense graphs / O(1) edge lookup):\n  matrix[u][v] = 1 if edge, 0 otherwise\n  Space: O(V²)   Edge lookup: O(1)\n\nDefault: adjacency list unless told otherwise.')
+      + insight('Directed vs Undirected', '<strong>Undirected:</strong> edge u-v means both u-v and v-u exist. Roads, friendships.<br><strong>Directed:</strong> edge u→v does NOT imply v→u. Dependencies, web links, task ordering. Cycle detection and topological sort only apply to directed graphs.')
+      + cbox('Key graph vocabulary',
+        'V = vertices  |  E = edges\nSparse: E << V²  |  Dense: E ≈ V²\nDAG: Directed Acyclic Graph — no directed cycles\nTree: connected undirected graph, no cycles (E = V-1)\nConnected: path between every pair of vertices')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Build and traverse graphs by hand first','Draw a 5-node graph. Build its adjacency list. Manually run BFS (queue) and DFS (recursive). Cross off visited nodes. This physical simulation internalises graph mechanics fastest.')
+        + step(2,'Visited set is not optional','Without a visited set, graph traversal loops forever in cyclic graphs. The visited set is the mechanism that gives O(V+E) time instead of infinite.')
+        + step(3,'Grid problems ARE graph problems','A 2D grid where you move up/down/left/right is an unweighted graph. Each cell is a vertex. This is 80% of intro graph interview questions.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Adj List Space','O(V + E)','accent')
+        + kp('Adj Matrix Space','O(V²)','red')
+        + kp('BFS/DFS Time','O(V + E)','blue')
+        + kp('Visited Set','Prevents infinite loops in cycles','yellow')
+        + kp('Tree vs Graph','Tree: V-1 edges, no cycles','')
+        + kp('DAG','Directed Acyclic Graph — enables topo sort','')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Number of Islands','https://leetcode.com/problems/number-of-islands/','The canonical intro graph problem. DFS/BFS on a grid.','DFS/BFS on grid')
+        + prob('med','Clone Graph','https://leetcode.com/problems/clone-graph/','BFS + hash map for visited/cloned nodes.','BFS + hash map')
+        + prob('med','Max Area of Island','https://leetcode.com/problems/max-area-of-island/','DFS with area accumulation.','DFS with counter')
+        + prob('med','Pacific Atlantic Water Flow','https://leetcode.com/problems/pacific-atlantic-water-flow/','Multi-source BFS/DFS from both coasts.','Multi-source BFS')
+      )
+    )
+  ]
+};
+
+// ─── SORTING ─────────────────────────────────────────────────
+T.sorting = {
+  icon:'🔢', title:'Sorting Algorithms', phase:'Phase 3 · Core Algorithms', badge:'P3', badgeClass:'ty',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Sorting teaches <strong>algorithm design paradigms</strong>: divide-and-conquer, comparison-based theoretical limits, stability, and in-place vs auxiliary space trade-offs. CS211 requires: Bubble, Selection, Insertion, Merge, Quick, Heap sort.</p>'
+      + insight('Theoretical Lower Bound', 'Any comparison-based sort requires Ω(n log n) comparisons in the worst case — proven via decision tree argument (tree has n! leaves, height ≥ log₂(n!) ≈ n log n). Merge Sort and Heap Sort achieve this optimum always.')
+      + cbox('The 6 sorts — complexity summary',
+        'Bubble Sort:    O(n²)      | O(n²)     | O(1)   stable\nSelection Sort: O(n²)      | O(n²)     | O(1)   NOT stable\nInsertion Sort: O(n) best  | O(n²)     | O(1)   stable  ← nearly sorted!\nMerge Sort:     O(n log n) | O(n log n)| O(n)   stable  ← guaranteed\nQuick Sort:     O(n log n) avg | O(n²)| O(log n) NOT stable\nHeap Sort:      O(n log n) | O(n log n)| O(1)   NOT stable\n                [best]       [worst]     [space]')
+      + cbox('Merge Sort — divide and conquer',
+        'def mergeSort(arr):\n  if len(arr) <= 1: return arr\n  mid = len(arr) // 2\n  left  = mergeSort(arr[:mid])   # O(log n) levels\n  right = mergeSort(arr[mid:])\n  return merge(left, right)       # O(n) per level\n# Total: O(n log n) time, O(n) space — always')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Implement all 6 from scratch, in two groups','First: Bubble, Selection, Insertion (O(n²)). Then: Merge, Quick, Heap (O(n log n)). The contrast reveals why divide-and-conquer matters.')
+        + step(2,'Watch on VisuAlgo side by side','See Bubble Sort\'s tiny swaps vs Merge Sort\'s elegant divide with the same input. visualgo.net/sorting. 20 minutes reveals more than reading code.')
+        + step(3,'Know when to use which in practice','Nearly sorted → Insertion. General → Timsort (Python/Java default). Guaranteed O(n log n) → Merge. Memory constrained → Heap. Kth element → Quickselect.')
+        + step(4,'Quick Sort worst case: sorted input','Naive pivot on sorted array → O(n²). Fix: random pivot or median-of-three. Always mention this when discussing Quick Sort.')
+      )
+    ),
+    ms('Key Summary',
+      summary('Sorting Decision Guide', [
+        '<strong>Need guaranteed O(n log n)?</strong> → Merge Sort or Heap Sort.',
+        '<strong>Need stable sort?</strong> → Merge Sort or Insertion Sort (never Quick/Heap/Selection).',
+        '<strong>Need O(1) space?</strong> → Heap Sort or Insertion Sort.',
+        '<strong>Nearly sorted input?</strong> → Insertion Sort O(n) best case.',
+        '<strong>General purpose?</strong> → Language default (Timsort in Python/Java).',
+        '<strong>Finding Kth element?</strong> → Quickselect O(n) average.'
+      ])
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Know stability and when it matters','Stable preserves relative order of equals. Matters when sorting by secondary key after primary. Quick/Heap are unstable — be aware.')
+        + itip('→','Timsort is what Python actually uses','Python sorted() uses Timsort — hybrid merge+insertion, O(n) on nearly sorted. Mentioning this shows real-world knowledge.')
+        + itip('→','State the comparison-sort lower bound','Any comparison sort is Ω(n log n). This is why counting sort (O(n+k)) is only possible with extra constraints.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Sort Colors','https://leetcode.com/problems/sort-colors/','Dutch National Flag — 3-way partition. O(n) single pass.','3-way partition')
+        + prob('med','Merge Intervals','https://leetcode.com/problems/merge-intervals/','Sort by start, then sweep. Very high interview frequency.','Sort + sweep')
+        + prob('med','Kth Largest Element','https://leetcode.com/problems/kth-largest-element-in-an-array/','Quickselect — partial sorting O(n) average.','Quickselect')
+        + prob('med','Meeting Rooms II','https://leetcode.com/problems/meeting-rooms-ii/','Sort start/end times. Sweep line or min-heap.','Sort + sweep')
+        + prob('med','Largest Number','https://leetcode.com/problems/largest-number/','Custom comparator sort — tricky and instructive.','Custom sort')
+      )
+    )
+  ]
+};
+
+// ─── BINARY SEARCH ───────────────────────────────────────────
+T.binarysearch = {
+  icon:'🔭', title:'Binary Search', phase:'Phase 3 · Core Algorithms', badge:'P3', badgeClass:'ty',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Binary search <strong>halves the search space each step</strong> achieving O(log n) on sorted arrays. Deceptively simple description hides significant subtlety — off-by-one errors make it one of the most bug-prone algorithms to implement correctly.</p>'
+      + cbox('The correct bug-free template',
+        'def binary_search(arr, target):\n  left, right = 0, len(arr) - 1    # inclusive bounds\n  while left <= right:\n    mid = left + (right - left) // 2  # avoids overflow!\n    if arr[mid] == target:  return mid\n    elif arr[mid] < target: left = mid + 1\n    else:                   right = mid - 1\n  return -1')
+      + insight('Binary Search on the Answer Space', 'If a problem has: (1) answer in range [lo, hi], and (2) a monotone feasibility predicate, you can binary search the answer in O(log(range) × predicate_cost). Unlocks: Koko Eating Bananas, Capacity to Ship Packages, and dozens more.')
+      + cbox('Answer-space binary search pattern',
+        'def canFinish(capacity):      # O(n) feasibility check\n  days, load = 1, 0\n  for w in weights:\n    if load + w > capacity: days += 1; load = 0\n    load += w\n  return days <= D\n\nleft, right = max(weights), sum(weights)\nwhile left < right:\n  mid = (left + right) // 2\n  if canFinish(mid): right = mid     # try smaller\n  else:              left = mid + 1  # too small\nreturn left')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Memorise ONE template and use it exclusively','Off-by-one errors kill binary search. Choose left ≤ right with left = mid+1 / right = mid-1. Stick to it for 2 weeks.')
+        + step(2,'Practice "find first / find last" occurrence variants','Find leftmost index, find rightmost index, find insertion point. Spend a full session on these after basic binary search.')
+        + step(3,'Identify the answer-space pattern','When problem asks for minimum/maximum X satisfying a condition — is the condition monotone? If yes, binary search on X.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Time Complexity','O(log n)','accent')
+        + kp('Space Complexity','O(1) iterative','accent')
+        + kp('Prerequisite','Sorted array or monotone predicate','yellow')
+        + kp('Key Bug','Off-by-one in mid/left/right update','red')
+        + kp('Overflow Fix','left + (right - left) // 2','blue')
+        + kp('Answer-space BS','Search the answer, not the array','accent')
+      )
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','State bounds explicitly before coding','"I\'m using inclusive bounds [left, right], loop condition left ≤ right, updates left = mid+1 and right = mid-1." Prevents mid-interview confusion.')
+        + itip('→','Overflow fix in C++/Java','(left + right) / 2 can overflow. left + (right-left) / 2 is safe. Mentioning this signals systems experience.')
+        + itip('→','Answer-space trigger: "find minimum X such that..."','If condition is monotone (once true, always true for larger x), binary search the answer space.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Binary Search','https://leetcode.com/problems/binary-search/','Start here. Get your template exactly right.','Classic')
+        + prob('easy','Search Insert Position','https://leetcode.com/problems/search-insert-position/','Find insertion point — bisect_left equivalent.','Left bound')
+        + prob('easy','First Bad Version','https://leetcode.com/problems/first-bad-version/','Binary search on answer space. Monotone predicate.','Answer space')
+        + prob('med','Find Minimum in Rotated Sorted Array','https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/','Which half is sorted? Classic medium interview problem.','Rotated array')
+        + prob('med','Search in Rotated Sorted Array','https://leetcode.com/problems/search-in-rotated-sorted-array/','Two-phase condition.','Rotated array')
+        + prob('med','Koko Eating Bananas','https://leetcode.com/problems/koko-eating-bananas/','Answer-space binary search. canFinish(speed) predicate.','Answer space')
+        + prob('hard','Median of Two Sorted Arrays','https://leetcode.com/problems/median-of-two-sorted-arrays/','O(log min(m,n)) — one of the hardest binary search problems.','Partition binary search')
+      )
+    )
+  ]
+};
+
+// ─── BFS/DFS ─────────────────────────────────────────────────
+T.bfsdfs = {
+  icon:'🗺️', title:'BFS & DFS', phase:'Phase 3 · Core Algorithms', badge:'P3', badgeClass:'ty',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext"><strong>BFS</strong> explores level-by-level using a queue — guarantees shortest path in unweighted graphs. <strong>DFS</strong> goes as deep as possible using a stack (or recursion) — used for cycle detection, topological sort, connected components. Together they solve ~40% of graph interview problems.</p>'
+      + cbox('BFS template — shortest path',
+        'from collections import deque\ndef bfs(graph, start):\n  queue = deque([start])\n  visited = {start}\n  dist = {start: 0}\n  while queue:\n    node = queue.popleft()\n    for nb in graph[node]:\n      if nb not in visited:\n        visited.add(nb)\n        dist[nb] = dist[node] + 1\n        queue.append(nb)\n  return dist')
+      + cbox('DFS template — recursive and iterative',
+        '# Recursive DFS\ndef dfs(node, visited, graph):\n  visited.add(node)\n  for nb in graph[node]:\n    if nb not in visited:\n      dfs(nb, visited, graph)\n\n# Iterative DFS\ndef dfs_iter(start, graph):\n  stack = [start]\n  visited = {start}\n  while stack:\n    node = stack.pop()\n    for nb in graph[node]:\n      if nb not in visited:\n        visited.add(nb)\n        stack.append(nb)')
+      + insight('BFS vs DFS — When to Choose', '<strong>BFS:</strong> shortest path (unweighted), level-by-level processing, minimum steps.<br><strong>DFS:</strong> cycle detection, topological sort, connected components, "does a path exist?"')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Memorise both templates cold','BFS: deque + visited set. DFS: recursion + visited set + iterative version. Produce either in 90 seconds from memory.')
+        + step(2,'Start with grid problems','Grids are graphs in disguise. Number of Islands and similar problems are 80% of intro graph interview questions.')
+        + step(3,'Learn multi-source BFS','Start BFS with MULTIPLE nodes in the initial queue. Solves: Rotting Oranges, Walls and Gates, 01 Matrix.')
+        + step(4,'Add to visited when PUSHING, not popping','Common bug: adding to visited when popping causes duplicate processing. Add when pushing to queue/stack.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('BFS time / space','O(V+E) / O(V)','blue')
+        + kp('DFS time / space','O(V+E) / O(h)','blue')
+        + kp('BFS: shortest path','Yes — unweighted graphs','accent')
+        + kp('DFS: cycle detection','Yes — back-edge detection','accent')
+        + kp('BFS data structure','Queue (deque)','yellow')
+        + kp('DFS data structure','Stack (recursion or explicit)','yellow')
+      )
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Add to visited on PUSH not POP','A common bug: adding on pop causes the same node to be added to queue multiple times before it\'s processed. Add to visited immediately when pushing.')
+        + itip('→','Grid BFS: process level-by-level with queue size','For minimum-steps problems: process all nodes currently in queue before incrementing distance. Use for _ in range(len(queue)) loop.')
+        + itip('→','3-state DFS for cycle detection in directed graphs','unvisited(0), in-current-path(1), fully-processed(2). State 1 found during DFS = back edge = cycle.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Number of Islands','https://leetcode.com/problems/number-of-islands/','Start here for both DFS and BFS. Grid-as-graph paradigm.','DFS/BFS on grid')
+        + prob('med','Rotting Oranges','https://leetcode.com/problems/rotting-oranges/','Multi-source BFS. Level = minutes. Classic.','Multi-source BFS')
+        + prob('med','Course Schedule','https://leetcode.com/problems/course-schedule/','DFS cycle detection on directed graph.','DFS cycle detection')
+        + prob('med','01 Matrix','https://leetcode.com/problems/01-matrix/','Multi-source BFS from all 0s. O(mn).','Multi-source BFS')
+        + prob('med','Pacific Atlantic Water Flow','https://leetcode.com/problems/pacific-atlantic-water-flow/','Reverse BFS from both coasts.','Reverse BFS')
+        + prob('hard','Word Ladder','https://leetcode.com/problems/word-ladder/','BFS on implicit graph. Words are nodes.','BFS on implicit graph')
+      )
+    )
+  ]
+};
+
+// ─── SHORTEST PATH ───────────────────────────────────────────
+T.shortestpath = {
+  icon:'🛣️', title:'Shortest Path Algorithms', phase:'Phase 3 · Core Algorithms', badge:'P3 · HARD', badgeClass:'ty',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext"><em>Dijkstra\'s algorithm</em> greedily picks the closest unvisited vertex using a min-heap — O((V+E)log V). <em>Bellman-Ford</em> handles negative edge weights via V-1 relaxation passes — O(V·E). <em>Floyd-Warshall</em> finds all-pairs shortest paths — O(V³).</p>'
+      + cbox('Dijkstra\'s algorithm',
+        'import heapq\ndef dijkstra(graph, source):\n  dist = {v: float("inf") for v in graph}\n  dist[source] = 0\n  heap = [(0, source)]\n  while heap:\n    d, u = heapq.heappop(heap)\n    if d > dist[u]: continue   # stale entry — CRITICAL\n    for v, weight in graph[u]:\n      if dist[u] + weight < dist[v]:\n        dist[v] = dist[u] + weight\n        heapq.heappush(heap, (dist[v], v))\n  return dist')
+      + warn('Why Dijkstra Fails on Negative Weights', 'Once a vertex is "settled" (popped from heap), Dijkstra assumes its distance is final. A negative-weight edge found later could provide a shorter path — violating this assumption. Use Bellman-Ford for negative weights.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Trace Dijkstra by hand on a 5-node weighted graph','Maintain distance table and heap manually. Cross off settled vertices. This exercise internalises the algorithm better than reading it 10 times.')
+        + step(2,'Understand the stale entry check','The heap may contain old distance entries after we find shorter paths. if d > dist[u]: continue discards them. Without it: still correct, just slower.')
+        + step(3,'Know which algorithm for which case','Unweighted → BFS. Non-negative weights → Dijkstra. Negative weights → Bellman-Ford. All-pairs → Floyd-Warshall.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('BFS (unweighted)','O(V+E) shortest path','accent')
+        + kp('Dijkstra','O((V+E) log V) — non-negative weights','blue')
+        + kp('Bellman-Ford','O(V·E) — handles negative weights','yellow')
+        + kp('Floyd-Warshall','O(V³) — all-pairs shortest paths','red')
+        + kp('Dijkstra weakness','Fails with negative weight edges','red')
+        + kp('Bellman-Ford also','Detects negative weight cycles','yellow')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Network Delay Time','https://leetcode.com/problems/network-delay-time/','Classic Dijkstra implementation.','Dijkstra')
+        + prob('med','Cheapest Flights Within K Stops','https://leetcode.com/problems/cheapest-flights-within-k-stops/','Modified Bellman-Ford with stop constraint.','Modified Dijkstra/BF')
+        + prob('med','Path With Minimum Effort','https://leetcode.com/problems/path-with-minimum-effort/','Dijkstra on grid with custom edge weights.','Dijkstra on grid')
+        + prob('hard','Find the City With Smallest Number of Neighbors','https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/','Floyd-Warshall all-pairs shortest paths.','Floyd-Warshall')
+      )
+    )
+  ]
+};
+
+// ─── TOPOLOGICAL SORT ────────────────────────────────────────
+T.topo = {
+  icon:'🔄', title:'Topological Sort', phase:'Phase 3 · Core Algorithms', badge:'P3', badgeClass:'ty',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Topological sort produces a <strong>linear ordering of DAG vertices</strong> such that for every edge u→v, u appears before v. Used in: npm package install order, Makefile build systems, course prerequisites, spreadsheet recalculation.</p>'
+      + cbox('Kahn\'s Algorithm (BFS-based)',
+        'from collections import deque\nin_deg = {n: 0 for n in graph}\nfor u in graph:\n  for v in graph[u]: in_deg[v] += 1\n\nqueue = deque([n for n in graph if in_deg[n] == 0])\norder = []\nwhile queue:\n  u = queue.popleft()\n  order.append(u)\n  for v in graph[u]:\n    in_deg[v] -= 1\n    if in_deg[v] == 0: queue.append(v)\n\n# len(order) != V → cycle exists!')
+      + insight('Cycle Detection is Free', 'If Kahn\'s does not process all V nodes, a cycle exists. Topological sort + cycle detection is one combined algorithm.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Know both algorithms','Kahn\'s BFS (easier) and DFS-based (add to result on finish). CS211 may ask both. Kahn\'s is more intuitive for interviews.')
+        + step(2,'Connect to real systems','Before studying: install an npm package. That installation order IS topological sort. Real-world anchor makes algorithms memorable.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Only applies to','DAGs — Directed Acyclic Graphs','yellow')
+        + kp('Time / Space','O(V + E) / O(V)','accent')
+        + kp('Kahn\'s Algorithm','BFS + in-degree counting','blue')
+        + kp('DFS Algorithm','DFS + post-order stack','blue')
+        + kp('Cycle Detection','Kahn\'s: if order.length < V → cycle','red')
+        + kp('Real Use','npm install, Makefile, course prereqs','')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Course Schedule','https://leetcode.com/problems/course-schedule/','Can you finish all courses? → can you topo sort?','Kahn\'s cycle detection')
+        + prob('med','Course Schedule II','https://leetcode.com/problems/course-schedule-ii/','Return the actual topological ordering.','Kahn\'s full')
+        + prob('hard','Alien Dictionary','https://leetcode.com/problems/alien-dictionary/','Build constraint graph from words, then topo sort.','Graph build + topo')
+        + prob('med','Parallel Courses','https://leetcode.com/problems/parallel-courses/','Min semesters = longest path in DAG.','Topo + longest path')
+      )
+    )
+  ]
+};
+
+// ─── TWO POINTERS / SLIDING WINDOW ───────────────────────────
+T.twopointers = {
+  icon:'📍', title:'Two Pointers & Sliding Window', phase:'Phase 4 · Advanced Techniques', badge:'P4', badgeClass:'tr',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext"><strong>Two Pointers:</strong> Two indices moving simultaneously — inward-converging on sorted arrays, or same-direction for partitioning. <strong>Sliding Window:</strong> Window [left, right] expands right unconditionally; shrinks from left to restore violated constraint. Each element enters and exits once → O(n) total.</p>'
+      + cbox('Variable sliding window — longest valid subarray',
+        'left = 0\nwindow = {}\nbest = 0\nfor right in range(len(s)):\n  window[s[right]] = window.get(s[right], 0) + 1\n  while len(window) > k:      # constraint violated\n    window[s[left]] -= 1\n    if window[s[left]] == 0: del window[s[left]]\n    left += 1\n  best = max(best, right - left + 1)\nreturn best    # O(n)')
+      + insight('Pattern Recognition Keywords', '<strong>Sliding window:</strong> "subarray", "substring", "contiguous", "at most K distinct", "longest/shortest satisfying condition".<br><strong>Two pointers:</strong> "sorted array", "pair summing to target", "palindrome", "container with most water".')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Learn fixed-size window first','Max sum subarray of size K — simple, no shrink logic. Then learn variable windows where constraint drives the shrink.')
+        + step(2,'Name what the window state tracks','A window tracks something: char count, sum, product, frequency map. Naming it explicitly before coding IS the problem-solving step.')
+        + step(3,'Both pointers move right — O(n) total','left and right each move at most n steps total. Inner while loop total iterations ≤ n across all iterations of outer for loop.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Two Pointers time','O(n)','accent')
+        + kp('Sliding Window time','O(n)','accent')
+        + kp('Space','O(1) to O(n) depending on window state','blue')
+        + kp('Two ptr requires','Sorted array (usually)','yellow')
+        + kp('Sliding window for','Subarray/substring with condition','blue')
+        + kp('Key insight','Each element enters/exits window once','accent')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Remove Duplicates from Sorted Array','https://leetcode.com/problems/remove-duplicates-from-sorted-array/','Two pointers: slow (write) and fast (read).','Two pointers')
+        + prob('med','Longest Substring Without Repeating Characters','https://leetcode.com/problems/longest-substring-without-repeating-characters/','Classic variable sliding window.','Variable window')
+        + prob('med','Minimum Size Subarray Sum','https://leetcode.com/problems/minimum-size-subarray-sum/','Variable window with sum constraint — minimum not maximum.','Variable window')
+        + prob('med','Container With Most Water','https://leetcode.com/problems/container-with-most-water/','Inward-converging two pointers. Greedy pointer movement argument.','Two pointers')
+        + prob('hard','Minimum Window Substring','https://leetcode.com/problems/minimum-window-substring/','Variable window with char frequency matching. Hardest sliding window.','Variable window')
+        + prob('hard','Trapping Rain Water','https://leetcode.com/problems/trapping-rain-water/','Two-pointer: O(1) space. One of the most elegant hard problems.','Two pointers')
+      )
+    )
+  ]
+};
+
+// ─── GREEDY ──────────────────────────────────────────────────
+T.greedy = {
+  icon:'💡', title:'Greedy Algorithms', phase:'Phase 4 · Advanced Techniques', badge:'P4', badgeClass:'tr',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">A greedy algorithm makes the <strong>locally optimal choice at each step</strong> hoping to reach the global optimum. Works when: (1) <em>Greedy choice property</em> — globally optimal reachable by local choices, (2) <em>Optimal substructure</em> — optimal solution from optimal subproblems.</p>'
+      + cbox('Interval Scheduling — classic greedy',
+        '# Maximise non-overlapping intervals\nintervals.sort(key=lambda x: x[1])  # sort by END time\ncount, last_end = 0, float("-inf")\nfor start, end in intervals:\n  if start >= last_end:     # no overlap\n    count += 1\n    last_end = end\nreturn count\n# Proof: taking earliest-finish always leaves most room.')
+      + warn('Greedy vs DP', '<strong>Greedy fails</strong> when local choice forecloses better future options. Coin change with [1,3,4] and target=6: greedy picks 4+1+1=3 coins, but optimal is 3+3=2. When in doubt: use DP for safety, or prove the greedy exchange argument.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Study greedy proof techniques','Exchange argument: assume optimal differs from greedy → show you can swap greedy in without loss. Greedy stays ahead: greedy never falls behind optimal at any step.')
+        + step(2,'Learn the "sort first" pattern','Most greedy algorithms start with sorting. This establishes an order where the greedy choice is obvious: end time, start time, value/weight ratio.')
+        + step(3,'Contrast with DP','For every greedy problem: ask why DP doesn\'t work. For DP problems: ask why greedy fails. This contrast deepens understanding of both.')
+      )
+    ),
+    ms('Key Summary',
+      summary('Greedy Problem Patterns', [
+        '<strong>Interval scheduling</strong> — sort by end time, greedily select non-overlapping.',
+        '<strong>Jump Game</strong> — track max reachable index, update greedily.',
+        '<strong>Fractional Knapsack</strong> — sort by value/weight ratio, take fractions.',
+        '<strong>Gas Station</strong> — if total gas ≥ total cost, solution exists; greedy reset.',
+        '<strong>Key question</strong> — can a locally optimal choice ever foreclose a globally better option?'
+      ])
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','State the greedy choice and justify it','Don\'t just sort and pick. Say: "I sort by end time because taking the activity that finishes earliest leaves the most room for future activities."')
+        + itip('→','When greedy fails, pivot to DP immediately','Recognising that greedy is wrong and switching to DP is itself valuable. Show you tested it with a counterexample.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Jump Game','https://leetcode.com/problems/jump-game/','Track max reachable index. If current > max, return false.','Greedy max reach')
+        + prob('med','Jump Game II','https://leetcode.com/problems/jump-game-ii/','Minimum jumps. BFS-style greedy.','Greedy BFS')
+        + prob('med','Gas Station','https://leetcode.com/problems/gas-station/','Greedy reset on negative running sum.','Greedy reset')
+        + prob('med','Non-overlapping Intervals','https://leetcode.com/problems/non-overlapping-intervals/','Sort by end time, count overlaps to remove.','Interval greedy')
+        + prob('med','Partition Labels','https://leetcode.com/problems/partition-labels/','Last occurrence + greedy extension. Elegant insight.','Greedy window')
+      )
+    )
+  ]
+};
+
+// ─── DYNAMIC PROGRAMMING ─────────────────────────────────────
+T.dp = {
+  icon:'🧩', title:'Dynamic Programming', phase:'Phase 4 · Advanced Techniques', badge:'P4 · HARD', badgeClass:'tr',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Dynamic Programming solves problems by <strong>breaking them into overlapping subproblems and caching solutions</strong>. Requires: (1) <em>optimal substructure</em>, (2) <em>overlapping subproblems</em>.</p>'
+      + insight('The DP Framework (Polya 1945)', 'Before any code: <strong>(1)</strong> Define the subproblem in one sentence. <strong>(2)</strong> Write the recurrence relation. <strong>(3)</strong> Identify base cases. <strong>(4)</strong> Decide computation order. If you cannot write step 1 clearly, stop — coding without a clear subproblem definition is how students spend an hour going nowhere.')
+      + cbox('Two approaches — same result, different style',
+        '# MEMOIZATION (top-down): recursion + cache\nfrom functools import lru_cache\n@lru_cache(None)\ndef fib(n):\n  if n <= 1: return n\n  return fib(n-1) + fib(n-2)    # O(n) time/space\n\n# TABULATION (bottom-up): fill table iteratively\ndef fib(n):\n  dp = [0] * (n+1)\n  dp[1] = 1\n  for i in range(2, n+1):\n    dp[i] = dp[i-1] + dp[i-2]\n  return dp[n]   # Optimise to O(1) space: only need last 2')
+      + cbox('The 5 Core DP Patterns',
+        '1. 0/1 Knapsack:    dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w-wt[i]])\n2. Unbounded Knapsack: dp[i] = max over coins: dp[i-coin] + 1\n3. LCS:             dp[i][j] = dp[i-1][j-1]+1 if match else max(dp[i-1][j], dp[i][j-1])\n4. LIS:             dp[i] = max(dp[j]+1) for j<i where arr[j]<arr[i]\n5. Interval DP:     dp[i][j] = min/max over all splits k in [i,j]')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'1D DP only first — Climbing Stairs and House Robber cold','dp[i] = f(dp[i-1], dp[i-2]) problems. Master until you can write both from scratch in 3 minutes. Do not touch 2D DP until 1D is solid.')
+        + step(2,'Draw the dp table for 2D problems by hand','For LCS and Edit Distance: draw a 4×4 example. Fill it manually applying the recurrence. This physical act makes it concrete in a way reading code cannot.')
+        + step(3,'Learn the 5 patterns, not individual problems','Coin Change, Word Break, and Unbounded Knapsack all have the same recurrence shape. Own the pattern, own 15–20 problems.')
+        + step(4,'Optimise space after getting correctness','O(n²) → O(n) → O(1) space optimisation. Do this as a second pass. Premature optimisation introduces bugs on first attempt.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Optimal Substructure','Optimal sub-solutions → optimal solution','accent')
+        + kp('Overlapping Subproblems','Same sub-problems recur','accent')
+        + kp('Memoization','Top-down: recursion + cache','blue')
+        + kp('Tabulation','Bottom-up: fill table in order','blue')
+        + kp('Space Optimisation','Often O(n²) → O(n) → O(1)','yellow')
+        + kp('vs Greedy','DP when local choice can hurt future','red')
+      )
+      + summary('The 5 DP Patterns to Master', [
+        '<strong>0/1 Knapsack</strong> — include/exclude each item. Partition Equal Subset Sum, Target Sum.',
+        '<strong>Unbounded Knapsack</strong> — items reusable. Coin Change, Combination Sum IV.',
+        '<strong>LCS / Edit Distance</strong> — 2D DP on two sequences.',
+        '<strong>LIS</strong> — Longest Increasing Subsequence. O(n²) DP or O(n log n) patience sorting.',
+        '<strong>Interval DP</strong> — Burst Balloons, Matrix Chain Multiplication.'
+      ])
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Define the subproblem verbally before coding','Say: "Let dp[i] = minimum cost to reach step i. Then dp[i] = min(dp[i-1]+cost[i-1], dp[i-2]+cost[i-2])." This verbal spec is what interviewers evaluate.')
+        + itip('→','Start with memoization, offer tabulation','Memoization is easier to reason about. Tabulation is more cache-efficient. Offer both and mention the trade-off.')
+        + itip('→','Check if space can be reduced','After correct O(n²) solution: "I notice each row depends only on the previous row — we can reduce space to O(n) by storing just two rows."')
+        + itip('→','Show why greedy fails here','If you considered greedy: "I tried greedy but counterexample [1,3,4] with target 6 gives 3 coins; optimal is 2. So I need DP."')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Climbing Stairs','https://leetcode.com/problems/climbing-stairs/','Fibonacci DP. Start here.','1D DP')
+        + prob('med','House Robber','https://leetcode.com/problems/house-robber/','Classic 1D DP with skip constraint.','1D DP')
+        + prob('med','Coin Change','https://leetcode.com/problems/coin-change/','Unbounded knapsack archetype. Every DP student must do this.','Unbounded knapsack')
+        + prob('med','Longest Common Subsequence','https://leetcode.com/problems/longest-common-subsequence/','2D DP cornerstone. Fill the table by hand first.','LCS pattern')
+        + prob('med','Word Break','https://leetcode.com/problems/word-break/','1D DP + hash set. Very common in FAANG interviews.','1D DP + set')
+        + prob('med','Partition Equal Subset Sum','https://leetcode.com/problems/partition-equal-subset-sum/','0/1 knapsack in disguise. Canonical DP.','0/1 knapsack')
+        + prob('med','Longest Increasing Subsequence','https://leetcode.com/problems/longest-increasing-subsequence/','Classic LIS. O(n²) DP + O(n log n) patience sorting.','LIS')
+        + prob('hard','Edit Distance','https://leetcode.com/problems/edit-distance/','2D DP. Powers autocorrect, diff tools, bioinformatics.','LCS variant')
+        + prob('hard','Burst Balloons','https://leetcode.com/problems/burst-balloons/','Interval DP. Think "which balloon to burst last."','Interval DP')
+      )
+    )
+  ]
+};
+
+// ─── BACKTRACKING ────────────────────────────────────────────
+T.backtracking = {
+  icon:'🔙', title:'Backtracking', phase:'Phase 4 · Advanced Techniques', badge:'P4 · HARD', badgeClass:'tr',
+  tabs:['Concept','Study Strategy','Key Summary','Interview Tips','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Backtracking builds solutions <strong>incrementally</strong>, trying each choice and <em>undoing it</em> when it cannot lead to a valid solution. It is depth-first search over a decision tree with pruning. Used for: permutations, combinations, subsets, N-Queens, Sudoku, word search.</p>'
+      + cbox('Universal backtracking template',
+        'result = []\ndef backtrack(state, choices):\n  if is_complete(state):         # BASE CASE\n    result.append(state[:])      # copy! not reference\n    return\n  for choice in choices:\n    if is_valid(choice, state):  # PRUNE\n      state.append(choice)       # CHOOSE\n      backtrack(state, next_choices(choice))  # EXPLORE\n      state.pop()                # UNCHOOSE ← KEY\n\nbacktrack([], initial_choices)')
+      + warn('The UNCHOOSE Step is the Most Important', 'After recursing with a choice, you MUST undo it before trying the next. Students who forget get "sticky state" where previous iterations corrupt future ones. Choose → Recurse → Unchoose. All three steps, every time.')
+      + cbox('Subsets — simplest backtracking',
+        'result = []\ndef backtrack(start, current):\n  result.append(current[:])   # add current subset\n  for i in range(start, len(nums)):\n    current.append(nums[i])       # choose\n    backtrack(i + 1, current)     # no reuse\n    current.pop()                 # unchoose\n# Time: O(2ⁿ)  |  Space: O(n) stack depth')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Master 4 fundamental problems in order','Subsets → Permutations → Combinations → Combination Sum. These cover the main decision shapes.')
+        + step(2,'Draw the decision tree before coding','For permutations of [1,2,3]: draw the tree. Each level = position, each branch = choice. The visual makes recursion obvious and prevents bugs.')
+        + step(3,'Sort input to enable pruning','For sum-target problems: sort first. Then break (not continue) when choice exceeds remaining target — all subsequent are also too large.')
+        + step(4,'Always copy state before appending to results','result.append(current) adds a reference — future pops corrupt it. result.append(current[:]) adds a snapshot.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Time (subsets)','O(2ⁿ) — all subsets','red')
+        + kp('Time (permutations)','O(n!) — all orderings','red')
+        + kp('Space (call stack)','O(n) recursion depth','yellow')
+        + kp('Core Pattern','Choose → Recurse → Unchoose','accent')
+        + kp('Pruning','Sort + early return when invalid','blue')
+        + kp('vs DP','Backtracking: explore all. DP: cache overlapping.','')
+      )
+      + summary('4 Core Backtracking Shapes', [
+        '<strong>Subsets</strong> — include or exclude each element. Start index prevents reuse.',
+        '<strong>Permutations</strong> — use each element exactly once. used[] array tracks usage.',
+        '<strong>Combinations with target</strong> — build up to target sum, reuse allowed or not.',
+        '<strong>Constraint satisfaction</strong> — N-Queens, Sudoku. Validate before placing.'
+      ])
+    ),
+    ms('Interview Tips',
+      iRow(
+        itip('→','Always copy state before appending','result.append(current) = reference (bug!). result.append(current[:]) = snapshot (correct).')
+        + itip('→','Sort input to enable pruning','For sum problems: sort first, then break when choice > remaining target. Turns TLE into Accepted.')
+        + itip('→','State complexity from the decision tree','For permutations: "The tree has n! leaves each at depth n → O(n × n!) time." This tree-based analysis is cleaner than algebraic counting.')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Subsets','https://leetcode.com/problems/subsets/','Simplest backtracking. Start here.','Include/exclude')
+        + prob('med','Permutations','https://leetcode.com/problems/permutations/','Used[] array approach. Classic.','Used array')
+        + prob('med','Combination Sum','https://leetcode.com/problems/combination-sum/','Reuse allowed. Sort + prune when exceeds target.','With reuse')
+        + prob('med','Word Search','https://leetcode.com/problems/word-search/','Backtracking on grid. Mark visited in-place, restore after.','Grid backtracking')
+        + prob('med','Letter Combinations of a Phone Number','https://leetcode.com/problems/letter-combinations-of-a-phone-number/','Classic branching backtracking.','Choice mapping')
+        + prob('hard','N-Queens','https://leetcode.com/problems/n-queens/','The definitive backtracking benchmark.','Constraint satisfaction')
+        + prob('hard','Sudoku Solver','https://leetcode.com/problems/sudoku-solver/','Most complex backtracking — 9×9 constraint grid.','Constraint satisfaction')
+      )
+    )
+  ]
+};
+
+// ─── TRIES ───────────────────────────────────────────────────
+T.tries = {
+  icon:'🗃️', title:'Tries (Prefix Trees)', phase:'Phase 5 · Real World DSA', badge:'P5', badgeClass:'tp',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">A Trie is a tree where each node represents a <strong>single character</strong> and paths root-to-terminal represent words. Insert, search, prefix-check all O(m) where m = word length — <em>independent of dictionary size</em>. Powers: Google autocomplete, mobile keyboard prediction, spell checkers, IP routing tables.</p>'
+      + cbox('Trie implementation from scratch',
+        'class TrieNode:\n  def __init__(self):\n    self.children = {}    # char → TrieNode\n    self.is_end = False\n\nclass Trie:\n  def __init__(self):\n    self.root = TrieNode()\n\n  def insert(self, word):      # O(m)\n    node = self.root\n    for ch in word:\n      if ch not in node.children:\n        node.children[ch] = TrieNode()\n      node = node.children[ch]\n    node.is_end = True\n\n  def search(self, word):      # O(m) exact match\n    node = self.root\n    for ch in word:\n      if ch not in node.children: return False\n      node = node.children[ch]\n    return node.is_end\n\n  def startsWith(self, prefix): # O(m) prefix check\n    node = self.root\n    for ch in prefix:\n      if ch not in node.children: return False\n      node = node.children[ch]\n    return True')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Implement Trie from scratch at least twice','Build TrieNode + Trie with insert, search, startsWith. Second time add delete. Implementation forces deep understanding.')
+        + step(2,'Connect to autocomplete systems','Google shows suggestions for words sharing your prefix — that is a trie prefix search. Real-world connection makes it memorable.')
+        + step(3,'Trie + backtracking = Word Search II','Study Word Search II after mastering both individually. It\'s the hardest fusion problem in Phase 5.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Insert / Search / Prefix','O(m) — m = word length','accent')
+        + kp('Space','O(n × m × alphabet_size)','yellow')
+        + kp('vs Hash Set','Trie: prefix queries. Hash: exact only.','blue')
+        + kp('vs Sorted Array','Trie: O(m). Sorted: O(m log n).','accent')
+        + kp('Real Use','Autocomplete, spell check, IP routing','')
+        + kp('children dict','Can also use fixed array[26] for alphabet','')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Implement Trie (Prefix Tree)','https://leetcode.com/problems/implement-trie-prefix-tree/','Build from scratch. The foundational trie problem.','Implementation')
+        + prob('med','Design Add and Search Words Data Structure','https://leetcode.com/problems/design-add-and-search-words-data-structure/','Trie with wildcard matching — adds DFS to traversal.','Trie + DFS')
+        + prob('med','Search Suggestions System','https://leetcode.com/problems/search-suggestions-system/','Real autocomplete with trie.','Autocomplete')
+        + prob('hard','Word Search II','https://leetcode.com/problems/word-search-ii/','Trie + backtracking on grid. Boss fight.','Trie + backtracking')
+      )
+    )
+  ]
+};
+
+// ─── UNION-FIND ──────────────────────────────────────────────
+T.unionfind = {
+  icon:'🔀', title:'Union-Find (Disjoint Set Union)', phase:'Phase 5 · Real World DSA', badge:'P5 · HARD', badgeClass:'tp',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Union-Find efficiently answers: <strong>"Are u and v in the same component?"</strong> (Find) and <strong>"Merge their components"</strong> (Union). With path compression + union by rank: near O(1) amortised (inverse Ackermann function α(n) — effectively constant for all practical n).</p>'
+      + cbox('DSU with both optimisations',
+        'parent = list(range(n))\nrank = [0] * n\n\ndef find(x):           # path compression\n  if parent[x] != x:\n    parent[x] = find(parent[x])  # flatten tree\n  return parent[x]\n\ndef union(x, y):       # union by rank\n  px, py = find(x), find(y)\n  if px == py: return False   # already connected\n  if rank[px] < rank[py]: px, py = py, px\n  parent[py] = px\n  if rank[px] == rank[py]: rank[px] += 1\n  return True')
+      + real('Real-World Application', 'Kruskal\'s MST algorithm uses Union-Find to check if adding an edge creates a cycle. Core structure in: network connectivity analysis, image segmentation, social network clustering, dynamic graph problems.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Implement with BOTH optimisations','Path compression + union by rank. Without both, performance degrades. Implement from scratch at least twice.')
+        + step(2,'Understand why path compression is safe','After find(x), setting parent[x] = root doesn\'t change the component structure (root is still root). All future find(x) calls are O(1).')
+        + step(3,'Compare with BFS/DFS for connectivity','For static graphs, BFS/DFS works fine. For dynamic graphs where edges are added one by one, DSU is far superior.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('Find / Union (with opts)','O(α(n)) ≈ O(1) amortised','accent')
+        + kp('Without optimisations','O(log n) per operation','yellow')
+        + kp('Path Compression','Flatten tree on find → future finds O(1)','blue')
+        + kp('Union by Rank','Attach smaller tree under larger','blue')
+        + kp('Cycle detection','If find(u) == find(v) → adding u-v creates cycle','red')
+        + kp('Real Use','Kruskal\'s MST, network connectivity','')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('med','Number of Connected Components','https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/','DSU core use case.','DSU')
+        + prob('med','Redundant Connection','https://leetcode.com/problems/redundant-connection/','Find cycle-forming edge: if find(u)==find(v) → cycle.','DSU cycle')
+        + prob('med','Accounts Merge','https://leetcode.com/problems/accounts-merge/','DSU for real-world grouping — emails sharing account unioned.','DSU grouping')
+        + prob('hard','Number of Islands II','https://leetcode.com/problems/number-of-islands-ii/','Dynamic island merging with DSU. Online query processing.','DSU dynamic')
+      )
+    )
+  ]
+};
+
+// ─── BIT MANIPULATION ────────────────────────────────────────
+T.bitmanip = {
+  icon:'🌊', title:'Bit Manipulation', phase:'Phase 5 · Real World DSA', badge:'P5', badgeClass:'tp',
+  tabs:['Concept','Study Strategy','Key Summary','Practice'],
+  content: [
+    ms('Deep Explanation',
+      '<p class="mtext">Bit manipulation operates on binary representations using bitwise operators — enabling <strong>O(1) solutions</strong> for problems that otherwise need O(n), and O(n·2ⁿ) bitmask DP instead of O(2ⁿ·n!) backtracking.</p>'
+      + cbox('Essential bit tricks — memorise these',
+        'n & (n-1)     → clear lowest set bit (Brian Kernighan)\nn & (-n)      → isolate lowest set bit\nn ^ n = 0     → XOR with itself = 0\na ^ b ^ a = b → XOR is commutative and associative\nn & 1         → check if odd\n(n >> i) & 1  → check if bit i is set\nn | (1 << i)  → set bit i\nn & ~(1 << i) → clear bit i\nn << k        → multiply by 2^k\nn >> k        → divide by 2^k')
+      + insight('XOR: The Swiss Army Knife', 'XOR has two magical properties: x^x=0 (anything XOR itself = 0) and x^0=x (XOR with 0 = identity). XOR all elements where every element appears twice except one → all pairs cancel, leaving the unique element. O(n) time, O(1) space — vs O(n) space hash map.')
+    ),
+    ms('Study Strategy',
+      stepsWrap(
+        step(1,'Learn all 7 basic operators first','AND, OR, XOR, NOT, left shift, right shift. Know truth tables. Convert decimal numbers to binary by hand until comfortable.')
+        + step(2,'Master the 5 essential tricks','n&(n-1), n&(-n), XOR unique, check bit, set/clear bit. Implement each as a function. These 5 cover 90% of bit manipulation problems.')
+        + step(3,'Bitmask DP as a separate advanced topic','For n ≤ 20, represent subsets as integers and use DP over all 2ⁿ subsets. Converts O(2ⁿ) backtracking to O(2ⁿ × n) DP.')
+      )
+    ),
+    ms('Key Summary',
+      kpGrid(
+        kp('XOR key property','a^a=0, a^0=a — cancellation','accent')
+        + kp('n & (n-1)','Clears lowest set bit','blue')
+        + kp('n & 1','Check if odd','blue')
+        + kp('n >> k','Divide by 2^k (integer)','yellow')
+        + kp('n << k','Multiply by 2^k','yellow')
+        + kp('Use case','O(1) space solutions, bitmask DP','')
+      )
+    ),
+    ms('Practice Problems',
+      probList(
+        prob('easy','Single Number','https://leetcode.com/problems/single-number/','XOR all elements. Pairs cancel. Unique remains. 1 line.','XOR')
+        + prob('easy','Number of 1 Bits','https://leetcode.com/problems/number-of-1-bits/','n & (n-1) trick — Brian Kernighan\'s algorithm.','Bit count')
+        + prob('easy','Counting Bits','https://leetcode.com/problems/counting-bits/','DP with bit trick: dp[i] = dp[i>>1] + (i&1).','Bit DP')
+        + prob('easy','Missing Number','https://leetcode.com/problems/missing-number/','XOR all indices and values — missing remains.','XOR')
+        + prob('med','Sum of Two Integers','https://leetcode.com/problems/sum-of-two-integers/','Add without + operator. XOR for sum, AND for carry.','Bit addition')
+        + prob('hard','Maximum XOR of Two Numbers','https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/','Trie on binary representations. Beautiful fusion.','Trie + XOR')
+      )
+    )
+  ]
+};
+
+// ============================================================
+// MODAL ENGINE
+// ============================================================
+var currentTopic = null;
+var currentTab = 0;
+
+function openTopic(key) {
+  var data = T[key];
+  if (!data) { console.error('Topic not found:', key); return; }
+  currentTopic = key;
+  currentTab = 0;
+
+  document.getElementById('dIcon').textContent = data.icon;
+  document.getElementById('dTitle').textContent = data.title;
+  document.getElementById('dPhase').textContent = data.phase;
+  var badge = document.getElementById('dBadge');
+  badge.textContent = data.badge;
+  badge.className = 'drawer-badge ' + (data.badgeClass || 'tg');
+
+  var tabsEl = document.getElementById('modalTabs');
+  tabsEl.innerHTML = data.tabs.map(function(t, i) {
+    return '<div class="mtab ' + (i === 0 ? 'active' : '') + '" data-tab="' + i + '">' + t + '</div>';
+  }).join('');
+
+  renderTab(0);
+
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchTab(i) {
+  currentTab = i;
+  document.querySelectorAll('.mtab').forEach(function(t, idx) {
+    t.classList.toggle('active', idx === i);
+  });
+  renderTab(i);
+}
+
+function renderTab(i) {
+  var data = T[currentTopic];
+  document.getElementById('modalContent').innerHTML = data.content[i] || '';
+  document.getElementById('drawer').scrollTop = 0;
+}
+
+function closeDrawer() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+// ============================================================
+// INIT — all wired via event delegation (no inline onclick needed)
+// ============================================================
+function togglePhase(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+
+document.addEventListener('DOMContentLoaded', function() {
+try {
+// ============================================================
+// EVENT DELEGATION — replaces all inline onclick handlers
+// ============================================================
+document.addEventListener('click', function(e) {
+  // Topic card clicks
+  var card = e.target.closest('[data-topic]');
+  if (card) { openTopic(card.dataset.topic); return; }
+
+  // Phase header toggle
+  var phaseHeader = e.target.closest('[data-action="toggle-phase"]');
+  if (phaseHeader) { togglePhase(phaseHeader); return; }
+
+  // Close drawer
+  var closeBtn = e.target.closest('[data-action="close-drawer"]');
+  if (closeBtn) { closeDrawer(); return; }
+
+  // Modal tab clicks
+  var tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) { switchTab(parseInt(tabBtn.dataset.tab, 10)); return; }
+});
+
+// ============================================================
+// PROGRESS TRACKER
+// ============================================================
+var checkTopics = [
+  'Big-O Notation','Recursion','Math Foundations','Problem-Solving Framework',
+  'Arrays & Strings','Linked Lists','Stacks & Queues','Hash Tables',
+  'Trees & BST','Heaps','Graphs (Intro)','Sorting Algorithms',
+  'Binary Search','BFS & DFS','Shortest Path','Topological Sort',
+  'Two Pointers / Sliding Window','Greedy Algorithms','Dynamic Programming','Backtracking'
+];
+
+var grid = document.getElementById('checklist');
+
+// Migrate saved progress from any previous key version so nothing is lost
+var LS_KEY = 'dsa_mastery';
+var stored = [];
+var oldKeys = ['dsa_mastery_v1','dsa_mastery_v2','dsa_mastery_v3','dsa_mastery_v4','dsa_checked','dsa_checked_v2'];
+oldKeys.forEach(function(k) {
+  var old = localStorage.getItem(k);
+  if (old) {
+    try {
+      var parsed = JSON.parse(old);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(function(t) { if (stored.indexOf(t) === -1) stored.push(t); });
+      }
+    } catch(e) {}
+  }
+});
+var current = localStorage.getItem(LS_KEY);
+if (current) {
+  try {
+    var parsed = JSON.parse(current);
+    if (Array.isArray(parsed)) {
+      parsed.forEach(function(t) { if (stored.indexOf(t) === -1) stored.push(t); });
+    }
+  } catch(e) {}
+}
+
+function updateProgress() {
+  var done = document.querySelectorAll('.check-item.done').length;
+  var total = checkTopics.length;
+  var pct = Math.round((done / total) * 100);
+  document.getElementById('prog-text').textContent = 'Topics Completed: ' + done + ' / ' + total;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+  localStorage.setItem(LS_KEY, JSON.stringify(
+    Array.from(document.querySelectorAll('.check-item.done')).map(function(el) { return el.dataset.t; })
+  ));
+}
+
+checkTopics.forEach(function(t) {
+  var el = document.createElement('div');
+  el.className = 'check-item' + (stored.indexOf(t) !== -1 ? ' done' : '');
+  el.dataset.t = t;
+  el.innerHTML = '<div class="chk"></div>' + t;
+  el.addEventListener('click', function() {
+    el.classList.toggle('done');
+    updateProgress();
+  });
+  grid.appendChild(el);
+});
+
+updateProgress();
+
+} catch(err) {
+  console.error('DSA Roadmap init error:', err);
+  var msg = document.createElement('div');
+  msg.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#ff4444;color:white;padding:10px 20px;border-radius:4px;font-family:monospace;font-size:12px;z-index:9999;';
+  msg.textContent = 'JS Error: ' + err.message + ' (check console)';
+  document.body.appendChild(msg);
+}
+});
+</script>
+
+</body>
+</html>
